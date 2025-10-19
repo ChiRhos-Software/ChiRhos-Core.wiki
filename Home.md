@@ -14,6 +14,6 @@ Read more about the different features of ChiRhos in the following pages:
 * Querying
 * Relationships
 * Security
-* * Access Control
-* * Gates
+  * Access Control
+  * Gates
 * Bulk loading
