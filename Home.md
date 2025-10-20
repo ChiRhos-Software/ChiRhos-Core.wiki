@@ -13,6 +13,6 @@ Read more about the different features of ChiRhos in the following pages:
 * [Querying](Querying)
 * [Relationships](Relationships)
 * [Security](Security)
-  * [Access Control](Access Control)
+  * [Access Control](Access)
   * [Gates](Gates)
-* [Bulk Loading](Bulk Loading)
+* [Bulk Loading](Bulk)
