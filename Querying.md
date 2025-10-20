@@ -7,11 +7,11 @@ The following filters are supported in ChiRhos:
 * Any Of
   * Gets all items which match any of the given values for the given property.
   * This is the effective opposite of 'within'
-  * e.g. _property value 2 is in filter value \\[1,2,3\\]_
+  * e.g. _property value 2 is in filter value \[1,2,3\]_
 * Within
   * Gets all items which have the given value within the given array property
   * This is the effective opposite of 'any of'
-  * e.g. _property value \\[1,2,3\\] has filter value 2 within it_
+  * e.g. _property value \[1,2,3\] has filter value 2 within it_
 * Is Null
   * Gets all items with the given property that is defined and null. Note that this won't return items that don't have this property defined at all.
 * Search Contains
@@ -19,7 +19,7 @@ The following filters are supported in ChiRhos:
   * e.g. _"John Smith" contains "John"_
 * Search Contains All
   * Gets all items with all the given values contained as as full-text search in the given property.
-  * e.g. _"John Smith" contains all of \\["John","Smith"\\]_
+  * e.g. _"John Smith" contains all of \["John","Smith"\]_
 * Search Contains Any
   * Gets all items with any of the given values contained as as full-text search in the given property.
-  * e.g. _"John Smith" contains any of \\["John","Jack","Jill"\\]_
+  * e.g. _"John Smith" contains any of \["John","Jack","Jill"\]_
