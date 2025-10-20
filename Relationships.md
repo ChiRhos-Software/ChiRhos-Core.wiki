@@ -4,16 +4,16 @@ Although fundamentally a document store, ChiRhos does support the concept of rel
 * A 1-many relationship
 * A many-many relationship
 
-The terminology ChiRhos uses is 'parent' and 'child'. There is no restriction on how many relationships can be created, and so a parent can have many children, and a child can have many parents. In addition, ChiRhos supports the concept of an 'ancestor' which represents an item that is a parent of a parent (and so on). For example:
+The terminology ChiRhos uses is 'parent' and 'child'. There is no restriction on how many relationships can be created, and so a parent can have many children, and a child can have many parents. In addition, ChiRhos supports the concept of an 'ancestor' which represents an item that is a parent of a parent (and so on). For example, we might have the following:
 
-* A customer may have many 'child' orders, but an order will only have one 'parent' customer (1 to many)
-  * e.g. 'CUST1' has two orders 'ORD01' and 'ORD02'
-* An order may have many 'child' line items, but an order will only have one 'parent' order (1 to many)
-  * e.g. 'ORD01' has two line items 'LINE01' and 'LINE02'
-* A line item may have a 'parent' order AND a 'parent' product
+* A customer with many 'child' orders, but an order with only one 'parent' customer (1 to many)
+  * 'CUST1' has two orders 'ORD01' and 'ORD02'
+* An order with many 'child' line items, but an order with only one 'parent' order (1 to many)
+  * 'ORD01' has two line items 'LINE01' and 'LINE02'
+* A line item with a 'parent' order AND a 'parent' product
   * e.g. 'LINE01' belongs to order 'ORD01' and also links to product 'PROD01'
 
-In this case, a line item will have TWO _parents _(ORD01, PROD01), an order will only have ONE (CUST1). The line item will also have THREE ancestors; it's direct parents ORD01 and PROD01 and _also_ CUST1 - because this is a parent of ORD01.
+In this case, a line item will have TWO _parents_ (ORD01, PROD01), an order will only have ONE (CUST1). The line item will also have THREE ancestors; it's direct parents ORD01 and PROD01 and _also_ CUST1 - because this is a parent of ORD01.
 
 In this way, it is easy to get, for example, all the line items for CUST1 because you can query them by ancestor as well as direct parent (see the page on Querying).
 
