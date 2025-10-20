@@ -8,8 +8,8 @@ At the simplest level, ChiRhos can be treated as a document store with powerful 
 
 Read more about the different features of ChiRhos in the following pages:
 
-* Items (basic data storage)
-* Querying
+* [Items](Items) (basic data storage)
+* [Querying](Querying)
 * [Relationships](Relationships)
 * Security
   * Access Control
