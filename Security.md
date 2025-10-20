@@ -14,9 +14,11 @@ Note that for these to be recognised by ChiRhos, these permissions need to be se
 
 To apply the ACL, the HTTP header for the call takes the following parameters:
 * userId
-  * This *mandatory* parameter is the user ID of the user for which the ACL will be checked. Note that this is not the same user as the machine-to-machine token but a user ID that is passed in purely for the purposes of security and logging.
+  * This *mandatory* parameter is the user ID of the user for which the ACL will be checked. Note that this is not the same user as the machine-to-machine token but a user ID that is passed in purely for the purposes of security and logging. It is required but not checked for validity as this value is important to you and not to ChiRhos. In the case where you are not sending real user IDs you can set this to any value, e.g 'system'
 * roleIds
   * A comma-delimited list of roles for the user for which the ACL will be checked.
+
+For the calls that read and manipulate items, you can pass in the option query string parameter 'bypassSecurity'. When set to true, the ACLs will be ignored. The userId still needs to be passed in for logging purposes, but it will not be used to check ACLs.
 
 ## Inherited Permissions
 
