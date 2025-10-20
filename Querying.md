@@ -24,6 +24,20 @@ The following filters are supported in ChiRhos:
   * Gets all items which match any of the given values for the given property.
   * This is the effective opposite of 'within'
   * e.g. _property value 2 is in filter value \[1,2,3\]_
+* Equal
+  * Gets all item with a given value equal to the given property
+* Less Than
+  * Gets all item with a given value less than the given property
+  * This only has an effect on property types that support this concept, e.g. int, datetime
+* Less Than Or Equal
+  * Gets all item with a given value less than or equal to the given property
+  * This only has an effect on property types that support this concept, e.g. int, datetime
+* Greater Than
+  * Gets all item with a given value greater than the given property
+  * This only has an effect on property types that support this concept, e.g. int, datetime
+* Greater Than Or Equal
+  * Gets all item with a given value greater than or equal to the given property
+  * This only has an effect on property types that support this concept, e.g. int, datetime
 
 ### When querying single properties of type date (datetime)
 * Age
@@ -52,3 +66,11 @@ The following filters are supported in ChiRhos:
 * Search Contains Any
   * Gets all items with any of the given values contained as as full-text search in the given property.
   * e.g. _property value "John Smith" contains any of filter value \["John","Jack","Jill"\]_
+
+### Filters that apply to the item and not a property
+* Has Parent
+  * Gets all items that have any of the given parents.
+  * e.g. _LINE01 has a parent of type 'order' and id 'ORD01'
+* Has Ancestors
+  * Gets all items that have any of the given ancestors.
+  * e.g. _LINE01 has a parent of type 'customer' and id 'CUST01'
