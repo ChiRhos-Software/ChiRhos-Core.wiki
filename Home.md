@@ -9,9 +9,10 @@ At the simplest level, ChiRhos can be treated as a document store with powerful 
 Read more about the different features of ChiRhos in the following pages:
 
 * [Items](Items) (basic data storage)
+* [Assets](Assets)
 * [Querying](Querying)
 * [Relationships](Relationships)
-* Security
-  * Access Control
-  * Gates
-* Bulk loading
+* [Security] (Security)
+  * [Access Control] (Access Control)
+  * [Gates] (Gates)
+* [Bulk Loading] (Bulk Loading)
