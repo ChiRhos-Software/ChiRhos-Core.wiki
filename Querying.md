@@ -16,10 +16,10 @@ The following filters are supported in ChiRhos:
   * Gets all items with the given property that is defined and null. Note that this won't return items that don't have this property defined at all.
 * Search Contains
   * Gets all items with the given value contained as as full-text search in the given property.
-  * e.g. _"John Smith" contains "John"_
+  * e.g. _property value "John Smith" contains filter value "John"_
 * Search Contains All
   * Gets all items with all the given values contained as as full-text search in the given property.
-  * e.g. _"John Smith" contains all of \["John","Smith"\]_
+  * e.g. _property value "John Smith" contains all of filter value \["John","Smith"\]_
 * Search Contains Any
   * Gets all items with any of the given values contained as as full-text search in the given property.
-  * e.g. _"John Smith" contains any of \["John","Jack","Jill"\]_
+  * e.g. _property value "John Smith" contains any of filter value \["John","Jack","Jill"\]_
