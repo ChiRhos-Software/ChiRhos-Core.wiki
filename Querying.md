@@ -4,16 +4,45 @@ Querying in ChiRhos uses a JSON format to define the query as a set of filters. 
 
 The following filters are supported in ChiRhos:
 
-* Any Of
-  * Gets all items which match any of the given values for the given property.
-  * This is the effective opposite of 'within'
-  * e.g. _property value 2 is in filter value \[1,2,3\]_
+### When querying array properties
 * Within
   * Gets all items which have the given value within the given array property
   * This is the effective opposite of 'any of'
   * e.g. _property value \[1,2,3\] has filter value 2 within it_
+* Any
+  * Gets all items which have any of the given values within the given array property
+  * This is the effectively an intersect
+  * e.g. _property value \[1,2,3\] has any of filter values \[2,3,4\]_
+* All
+  * Gets all items which have all of the given values within the given array property
+  * e.g. _property value \[1,2,3\] has all of filter values \[2,3\]_
+
+### When querying single properties of any type (e.g. string, int etc.)
 * Is Null
   * Gets all items with the given property that is defined and null. Note that this won't return items that don't have this property defined at all.
+* Any Of
+  * Gets all items which match any of the given values for the given property.
+  * This is the effective opposite of 'within'
+  * e.g. _property value 2 is in filter value \[1,2,3\]_
+
+### When querying single properties of type date (datetime)
+* Age
+  * Gets all items that are a given age (either by days, months or years)
+  * e.g. _property value "01/01/1900" is more than 50 years older than filter value "01/01/2000"_
+* Anniversary
+  * Gets all items that have an anniversary date on a given value (either by days or months)
+  * e.g. _property value "01/01/2030" has an anniversary month of filter value "01"_
+
+### When querying single properties of type string
+* Contains
+  * Gets all items with the given value contained as in the given property.
+  * e.g. _property value "John Smith" contains filter value "John"_
+* Contains (Case Insensitive)
+  * Gets all items with the given value contained as in the given property, with case ignored.
+  * e.g. _property value "John Smith" contains filter value "JOHN"_
+* Equal (Case Insensitive)
+  * Gets all items where the given value exactly matches the given property, with case ignored.
+  * e.g. _property value "John Smith" equals filter value "JOHN SMITH"_
 * Search Contains
   * Gets all items with the given value contained as as full-text search in the given property.
   * e.g. _property value "John Smith" contains filter value "John"_
