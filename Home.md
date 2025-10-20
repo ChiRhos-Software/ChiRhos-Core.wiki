@@ -10,7 +10,7 @@ Read more about the different features of ChiRhos in the following pages:
 
 * Items (basic data storage)
 * Querying
-* Relationships
+* [Relationships](Relationships)
 * Security
   * Access Control
   * Gates
