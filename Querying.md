@@ -70,7 +70,27 @@ The following filters are supported in ChiRhos:
 ### Filters that apply to the item and not a property
 * Has Parent
   * Gets all items that have any of the given parents.
-  * e.g. _LINE01 has a parent of type 'order' and id 'ORD01'
+  * e.g. _LINE01 has a parent of type 'order' and id 'ORD01'_
 * Has Ancestors
   * Gets all items that have any of the given ancestors.
-  * e.g. _LINE01 has a parent of type 'customer' and id 'CUST01'
+  * e.g. _LINE01 has a parent of type 'customer' and id 'CUST01'_
+
+## Types of Query
+
+There are several types of query.
+
+### Item Query
+
+An item query returns a list of items that can be paged and sorted.
+
+### Count Query
+
+A count query returns a count of items that match the filter sets.
+
+### Aggregate Query
+
+An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets.
+
+### Aggregate Query (Groups)
+
+An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets, and groups them by given properties.
