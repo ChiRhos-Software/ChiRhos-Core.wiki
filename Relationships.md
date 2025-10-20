@@ -1,5 +1,3 @@
-# Relationships
-
 Although fundamentally a document store, ChiRhos does support the concept of relationships in a way similar to traditional SQL databases. You can create relationships that represent:
 
 * A 1-1 relationship
