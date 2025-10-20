@@ -15,7 +15,7 @@ The terminology ChiRhos uses is 'parent' and 'child'. There is no restriction on
 
 In this case, a line item will have TWO _parents_ (ORD01, PROD01), an order will only have ONE (CUST1). The line item will also have THREE ancestors; it's direct parents ORD01 and PROD01 and _also_ CUST1 - because this is a parent of ORD01.
 
-In this way, it is easy to get, for example, all the line items for CUST1 because you can query them by ancestor as well as direct parent (see the page on Querying).
+In this way, it is easy to get, for example, all the line items for CUST1 because you can query them by ancestor as well as direct parent (see the page on [Querying](Querying)).
 
 ## How relationships are declared
 
