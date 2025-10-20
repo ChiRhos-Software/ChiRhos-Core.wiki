@@ -91,6 +91,6 @@ A count query returns a count of items that match the filter sets.
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets.
 
-### Aggregate Query (Groups)
+### Aggregate Query (Grouped)
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets, and groups them by given properties.
