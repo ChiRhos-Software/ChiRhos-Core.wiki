@@ -1,0 +1,1 @@
+At the simplest level, ChiRhos is a data storage for documents (JSON) and assets (binary).
