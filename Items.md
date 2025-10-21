@@ -8,7 +8,7 @@ Note that your tenant will always have access to *all* silos, but because a silo
 
 ## Items (Documents)
 
-All items are stored with a corresponding type. It is not possible to store an item without a type. The type itself is simply a string. Internally, ChiRhos always treats the type lowercase and so it is recommended you do the same.
+Within a silo, all items are stored with a corresponding type. It is not possible to store an item without a type. The type itself is simply a string. Internally, ChiRhos always treats the type lowercase and so it is recommended you do the same.
 
 When storing items, you can choose to either specify the ID yourself or, if you prefer, you can allow ChiRhos to automatically assign a GUID-based ID. Typically, you would choose the ID yourself when integrating to external systems.
 
