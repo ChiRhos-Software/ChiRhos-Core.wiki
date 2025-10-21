@@ -8,4 +8,4 @@ When storing items, you can choose to either specify the ID yourself or, if you 
 
 ## Assets (Binary)
 
-An asset is always attached to an existing item. There is no such thing as a 'standalone' asset.
+An asset is always attached to an existing item. There is no such thing as a 'standalone' asset. More details of assets can be found on the [Assets](Assets) page.
