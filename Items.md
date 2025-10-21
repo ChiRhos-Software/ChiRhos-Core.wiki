@@ -1,5 +1,11 @@
 At the simplest level, ChiRhos is a data storage for documents (JSON) and assets (binary). Within ChiRhos, generally a JSON document is referred to as an 'item' and an asset is 'attached' to the item.
 
+## Silos
+
+All data stored in ChiRhos is stored within a *silo*. A tenant can have as many silos as they want. A silo is a logical compartment of data that is walled off from the other silos. This could be useful if you are using ChiRhos in a scenario where you want to store your customer data in a siloed manner. Although you are only one tenant in ChiRhos, you can use different silos. For example, you may be in an enterprise scenario where one company or legal entity should have no access to the data in another.
+
+Note that your tenant will always have access to *all* silos, but because a silo is a required header on every request, it will ensure that if you are making calls to different silos the data will never be mixed.
+
 ## Items (Documents)
 
 All items are stored with a corresponding type. It is not possible to store an item without a type. The type itself is simply a string. Internally, ChiRhos always treats the type lowercase and so it is recommended you do the same.
