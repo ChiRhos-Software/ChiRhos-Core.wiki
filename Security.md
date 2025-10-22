@@ -1,6 +1,6 @@
 ChiRhos is a highly secured system, and all API calls are authorized using machine-to-machine tokens. These tokens will identify which ChiRhos 'tenant' will be allocated to the call.
 
-Once the connection is established, that token gives access to all functions within the tenant. However, it might be that ACLs need to be used for user access. An ACL can assign permissions to users or roles. You can use whatever permissions you want on an ACL, but there are five special permissions that are 'recognised' from within ChiRhos:
+Once the connection is established, that token gives access to all functions within the tenant (and hence all silos in that tenant too). However, it might be that ACLs need to be used for user access. An ACL can assign permissions to users or roles. You can use whatever permissions you want on an ACL, but there are five special permissions that are 'recognised' from within ChiRhos:
 
 * create
   * When you try and create an item, all the relationships of it's parents will be checked to see if the given user/roles have create permissions. If not, an error will be thrown. This does not apply to bulk loads as this is an administrative function.
@@ -19,6 +19,8 @@ To apply the ACL, the HTTP header for the call takes the following parameters:
   * A comma-delimited list of roles for the user for which the ACL will be checked.
 
 For the calls that read and manipulate items, you can pass in the option query string parameter 'bypassSecurity'. When set to true, the ACLs will be ignored. The userId still needs to be passed in for logging purposes, but it will not be used to check ACLs.
+
+Although the same user ID and role IDs can be passed in to different silos, the ACLs declared are _per silo_. That means that the access rights in one silo have no bearing on any data in another silo.
 
 ## Inherited Permissions
 
