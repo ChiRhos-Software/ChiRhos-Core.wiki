@@ -14,8 +14,13 @@ Within a silo you can have data of any number of types. A type is mandatory when
 
 ## Items
 
-In ChiRhos, a JSON document stored is called an [Item](Item).
+In ChiRhos, a JSON document stored is called an [Item](Items). All items are stored in a silo.
 
 ## Assets
 
-In ChiRhos, a binary data (blob) stored is call an [Asset](Asset).
+In ChiRhos, a binary data (blob) stored is call an [Asset](Assets). All assets are stored in a silo.
+
+## Point-in-Time
+
+All the retrieval methods for items and assets (such as getting and querying) take an optional point-in-time value on the request string called *pointInTime*. This is an ISO 8601 format date in UTC (e.g. *2025-10-22T09:43:08Z*). When passed in, all data returned (items or assets) will be returned _as they were_ at that point in time, including application of access rights _as they were_ at that point in time.
+
