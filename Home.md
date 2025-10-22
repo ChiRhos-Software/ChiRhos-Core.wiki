@@ -14,6 +14,7 @@ To work with ChiRhos, you need a *tenant*. This is created for you by ChiRhos, w
 
 Read more about the different features of ChiRhos in the following pages:
 
+* [Basic Concepts](Basic)
 * [Items](Items) (basic data storage)
 * [Assets](Assets)
 * [Querying](Querying)
