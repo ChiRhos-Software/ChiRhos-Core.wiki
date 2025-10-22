@@ -23,4 +23,8 @@ Relationships are created by linking a property on a parent type to a property o
 
 You can relate a type to itself to create a 'hierarchy' of content but note that you cannot relate a type to itself on the same property as this could cause loops. You would therefore need to create, for example, a relationship from an 'id' property to a 'parentId' property to create that hierarchy.
 
+It is technically possible to still create loops by using two relationships (e.g. A->B->A), however ChiRhos has built-in protection to prevent these from causing issues with the data. When parents or ancestors are being evaluation, a loop will cause a simple break out. However, it is still recommended to avoid creating possible relationship loops as they may cause inconsistent parent/ancestor data.
+
 Note that 'referential integrity' is only enforced on existing relationships when items are created, and not by the bulk methods. In other words, creating relationships _after_ the data may cause 'orphan' items without a valid parent (as might bulk loading if there is data missing). It is your responsibility to ensure the relationships are created before the data and that the bulk data loads are complete with property parent/child values in order to make use of the 'referential integrity' checks.
+
+All relationships are declared within the scope of a silo, and cannot reach between silos.
