@@ -75,6 +75,8 @@ The following filters are supported in ChiRhos:
   * Gets all items that have any of the given ancestors.
   * e.g. _LINE01 has a parent of type 'customer' and id 'CUST01'_
 
+*Note that all filters, with the exception of Has Parents and Has Ancestors, support a NOT on the filter*
+
 ## Types of Query
 
 There are several types of query.
