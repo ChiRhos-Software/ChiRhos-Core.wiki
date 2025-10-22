@@ -9,7 +9,7 @@ Although all data in ChiRhos is access controlled, there are cases where you may
 
 A gate can be created for:
 
-* Everything in a tenant
+* Everything in a silo
 * Everything of a type
 * Just one item
 
