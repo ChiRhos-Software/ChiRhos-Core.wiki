@@ -25,3 +25,10 @@ Although the same user ID and role IDs can be passed in to different silos, the 
 ## Inherited Permissions
 
 When setting an ACL, you can set a boolean flag 'useAclForChildren' to specify that this item should pass it's permissions to all of it's children (via relationships). Note that these permissions are additive. In other words, if an item allows read and create for a user and a child allows read and update, then the effective permissions will be read, create and update.
+
+## Inferred Read
+
+Sometimes you may want to allow a child/descendant item to allow read on a parent item. For example, you might have an organisation with different departments. If you add read permission to the department you can read it, but not the parent organisation. Enabling inferred read on the ACL on the parent item will allow anyone to read it who has read permission to one of it's child/descendant items.
+
+Note that inferred read will only give read permissions to the parent, and not other children. In order words, in the example given if you had read permission to a department and inferred read to the parent then you would not get inferred read to the other departments.
+
