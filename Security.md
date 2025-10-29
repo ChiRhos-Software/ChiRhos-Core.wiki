@@ -1,6 +1,18 @@
 ChiRhos is a highly secured system, and all API calls are authorized using machine-to-machine tokens. These tokens will identify which ChiRhos 'tenant' will be allocated to the call.
 
-Once the connection is established, that token gives access to all functions within the tenant (and hence all silos in that tenant too). However, it might be that ACLs need to be used for user access. An ACL can assign permissions to users or roles. You can use whatever permissions you want on an ACL, but there are five special permissions that are 'recognised' from within ChiRhos:
+Once the connection is established, that token gives access to all functions within the tenant (and hence all silos in that tenant too).
+
+## Silo Pass Keys
+
+For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), the tenant credentials give access to all silos. For subscriptions that shared a tenant (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
+
+**Do not lose your Master Pass Key as it cannot be retrieved and your data may be no longer accessible!** When you have a Master Pass Key you can create other Master Pass Keys and also standard Pass Keys. A standard Pass Key can be used for everything except viewing and revoking Pass Keys. It is recommended to create these and distribute them rather than a Master Pass Key, so that they can be revoked as needed.
+
+It should be noted that the use of Pass Keys on a Silo is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, we recommend upgrading to a tenant-based subscription.
+
+## Permissions and ACLs
+
+It might be that ACLs need to be used for user access. An ACL can assign permissions to users or roles. You can use whatever permissions you want on an ACL, but there are five special permissions that are 'recognised' from within ChiRhos:
 
 * create
   * When you try and create an item, all the relationships of it's parents will be checked to see if the given user/roles have create permissions. If not, an error will be thrown. This does not apply to bulk loads as this is an administrative function.
