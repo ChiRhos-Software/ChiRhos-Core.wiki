@@ -23,6 +23,8 @@ The sandbox endpoint is usually fairly close to production in terms of service f
 
 To start, you may want to look at the Swagger documentation at: https://core-sandbox.chirhos.net/swagger
 
+For the sandbox, you will also need a Silo Master Pass Key. Read more on this in the [Security](Security) page.
+
 ## More Information
 
 Read more about the different features of ChiRhos in the following pages:
