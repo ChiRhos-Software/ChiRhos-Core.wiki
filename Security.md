@@ -4,9 +4,11 @@ Once the connection is established, that token gives access to all functions wit
 
 ## Silo Pass Keys
 
-For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), the tenant credentials give access to all silos. For subscriptions that shared a tenant (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
+For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), the tenant credentials give access to all silos. For subscriptions that share tenant credentials (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
 
-**Do not lose your Master Pass Key as it cannot be retrieved and your data may be no longer accessible!** When you have a Master Pass Key you can create other Master Pass Keys and also standard Pass Keys. A standard Pass Key can be used for everything except viewing and revoking Pass Keys. It is recommended to create these and distribute them rather than a Master Pass Key, so that they can be revoked as needed.
+**Do not lose your Master Pass Key as it cannot be retrieved and your data may be no longer accessible!**
+
+When you have a Master Pass Key you can create other Master Pass Keys and also standard Pass Keys. A standard Pass Key can be used for everything except viewing and revoking Pass Keys. It is recommended to create these and distribute them rather than a Master Pass Key, so that they can be revoked as needed.
 
 It should be noted that the use of Pass Keys on a Silo is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, we recommend upgrading to a tenant-based subscription.
 
