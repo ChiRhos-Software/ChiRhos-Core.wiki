@@ -10,7 +10,7 @@ For subscriptions that have a dedicated tenant (such as Basic, Standard and Ente
 
 When you have a Master Pass Key you can create other Master Pass Keys and also standard Pass Keys. A standard Pass Key can be used for everything except viewing and revoking Pass Keys. It is recommended to create these and distribute them rather than a Master Pass Key, so that they can be revoked as needed.
 
-It should be noted that the use of Pass Keys on a Silo is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, we recommend upgrading to a tenant-based subscription.
+It should be noted that the use of Pass Keys on a Silo is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, it is recommended to upgrade to a tenant-based subscription.
 
 ## Permissions and ACLs
 
