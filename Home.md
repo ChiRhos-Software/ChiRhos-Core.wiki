@@ -11,13 +11,14 @@ At the simplest level, ChiRhos can be treated as a document store with powerful 
 To work with ChiRhos, you need a *tenant*. This is created for you by ChiRhos, who will also provide you with a *client ID* and *client secret* that you can use to authenticate. For testing purposes, you can use the *sandbox* credentials provided by ChiRhos:
 
 Token endpoint: **POST** https://login.microsoftonline.com/c46e66e6-6816-454a-bb43-ef79d2b722a0/oauth2/v2.0/token
+
 Form:
 * grant_type: client_credentials
 * client_id: cbf0ebab-cdae-4edd-9d82-5ff9b34fae19
 * client_secret: y658Q~PJDt92Ac1I_GCIWi0BJyItiwmH71eEBaiD
 * scope: https://core.chirhos.net/.default
 
-The sandbox endpoint is usually fairly close to production in terms of service features and stability. However, the sandbox has no guaranteed availability. It can be reached at:
+The sandbox endpoint is usually fairly close to production in terms of service features and stability. However, the sandbox has no guaranteed availability and has significant data limits. It can be reached at:
 
 **https://core-sandbox.chirhos.net**
 
@@ -37,4 +38,5 @@ Read more about the different features of ChiRhos in the following pages:
 * [Security](Security)
   * [Gates](Gates)
 * [Bulk Loading](Bulk)
+* [Usage Limits](Usage)
 * [Administration](Administration)
