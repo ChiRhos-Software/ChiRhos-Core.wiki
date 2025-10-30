@@ -28,15 +28,15 @@ For the sandbox, you will need to start by creating a Silo Master Pass Key. Read
 
 ## More Information
 
-Read more about the different features of ChiRhos in the following pages:
+Read more about the different features of ChiRhos in the following pages. If this is your first time here, we suggest you start with [Basic Concepts](Basic).
 
-* [Basic Concepts](Basic)
-* [Items](Items) (basic data storage)
+* [Administration](Administration)
 * [Assets](Assets)
+* [Basic Concepts](Basic)
+* [Bulk Loading](Bulk)
+* [Gates](Gates)
+* [Items](Items) (basic data storage)
 * [Querying](Querying)
 * [Relationships](Relationships)
 * [Security](Security)
-  * [Gates](Gates)
-* [Bulk Loading](Bulk)
 * [Usage Limits](Usage)
-* [Administration](Administration)
