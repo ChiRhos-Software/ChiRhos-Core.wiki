@@ -12,7 +12,29 @@ Note that your tenant will always have access to *all* silos, but because a silo
 
 Within a silo, all items are stored with a corresponding type. It is not possible to store an item without a type. The type itself is simply a string. Internally, ChiRhos always treats the type lowercase and so it is recommended you do the same.
 
+### Storing items
+
 When storing items, you can choose to either specify the ID yourself or, if you prefer, you can allow ChiRhos to automatically assign a GUID-based ID. Typically, you would choose the ID yourself when integrating to external systems.
+
+To add an item with an automatically-controlled ID you can call:
+
+**PUT** /api/v{version}/item/{type}
+
+To add an item with a specific ID you can call:
+
+**PUT** /api/v{version}/item/{type}/
+
+### Retrieving items
+
+To retrieve a single item, call:
+
+**GET** /api/v{version}/item/{type}/{id}
+
+## Deleting items
+
+To delete an item, call:
+
+**DELETE** /api/v{version}/item/{type}/{id}
 
 ## Assets (Binary)
 
