@@ -41,3 +41,21 @@ For tenant-based subscriptions, you can purchase additional:
 * Items
 
 The versions and maximum asset size are fixed by the level of subscription.
+
+## Per-call Credit Usage
+
+To see the credits used by any particular ChiRhos call, check the ChiRhos-Credits header that is returned. This will contain a value showing how many ChiRhos Credits were consumed by that call.
+
+## Detailed Credit Usage
+
+To see the detailed credit usage for a tenant, or a specific silo, you can call:
+
+**GET** /api/v1/state/usage/{year}
+
+Or
+
+**GET** /api/v1/state/usage/{year}/{month}
+
+This will return a detailed per-day usage, showing how the credits have been consumed by different types of calls on different types.
+
+
