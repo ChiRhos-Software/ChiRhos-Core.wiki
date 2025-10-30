@@ -14,11 +14,11 @@ The different types of subscription are shown below.
 
 The *Free* and *Sandbox* subscriptions are shared-tenant subscriptions. These use a standard set of tenant credentials (client ID and secret). To work with data, you need to create a silo, which will return a Master Pass Key:
 
-**PUT** /api/v1/schema/silo
+**PUT** /api/v{version}/schema/silo
 
 Once you have successfully created a silo, you will need to pass the silo name in the 'silo' header and the Master Pass Key in the 'passkey'. You can then retrieve your subscription details by calling:
 
-**GET** /api/v1/state/subscription
+**GET** /api/v{version}/state/subscription
 
 Note that you will need to pass the silo and passkey, as the subscription is silo-specific. For shared-tenant subscriptions, you cannot purchase additional ChiRhos Credits, items or storage, nor can you change the maximum asset size or versions. To access these features, you will need to upgrade to a tenant-based subcription.
 
@@ -28,7 +28,7 @@ The *Basic*, *Standard* and *Enterprise* subscriptions are tenant-based. A dedic
 
 You can retrieve details of your subscription, including your current usage, by calling:
 
-**GET** /api/v1/state/subscription
+**GET** /api/v{version}/state/subscription
 
 The silo header is optional. If omitted, it will return the subscription detail for all silos. If provided, it will return the statistics only for that silo. Note that the overall quotas are for *all silos*, not per-silo. For example, if the overall quota is 1,000 items and 10 silos have 100 items then the capacity will be full. Requesting the subscription for a single silo may report only 10% usage, but that is indicating _how much of the overall quota is being used by that silo_.
 
@@ -50,11 +50,11 @@ To see the credits used by any particular ChiRhos call, check the ChiRhos-Credit
 
 To see the detailed credit usage for a tenant, or a specific silo, you can call:
 
-**GET** /api/v1/state/usage/{year}
+**GET** /api/v{version}/state/usage/{year}
 
 Or
 
-**GET** /api/v1/state/usage/{year}/{month}
+**GET** /api/v{version}/state/usage/{year}/{month}
 
 This will return a detailed per-day usage, showing how the credits have been consumed by different types of calls on different types.
 
