@@ -6,6 +6,8 @@ Use of ChiRhos requires a subscription. There are currently five levels of subsc
 * Asset storage
 * Maximum asset size
 
+Guaranteed items and guaranteed versions are multiplied to get the maximum number of versions stored. Different subscription levels give different maximum versions. For example, if there are 1,000 guaranteed items and 10 guaranteed versions that means that 10,000 items of any version can be stored. If you don't use all 10 versions for every item, you could potentially store more items (e.g. 2,000 items all with 5 versions). However, it needs to be noted that using more items than the guaranteed amount may restrict the number of versions you can store.
+
 The different types of subscription are shown below. 
 
 ## Shared-tenant subscriptions
