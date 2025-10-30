@@ -22,7 +22,7 @@ To add an item with an automatically-controlled ID you can call:
 
 To add an item with a specific ID you can call:
 
-**PUT** /api/v{version}/item/{type}/
+**PUT** /api/v{version}/item/{type}/{id}
 
 ### Retrieving items
 
