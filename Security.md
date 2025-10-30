@@ -6,9 +6,25 @@ Once the connection is established, that token gives access to all functions wit
 
 For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), the tenant credentials give access to all silos. For subscriptions that share tenant credentials (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
 
+**PUT** /api/v{version}/schema/silo
+
 **Do not lose your Master Pass Key as it cannot be retrieved and your data may be no longer accessible!**
 
 When you have a Master Pass Key you can create other Master Pass Keys and also standard Pass Keys. A standard Pass Key can be used for everything except viewing and revoking Pass Keys. It is recommended to create these and distribute them rather than a Master Pass Key, so that they can be revoked as needed.
+
+Pass Keys can be created with:
+
+**PUT** /api/v{version}/schema/silo/passkey
+
+They can be revoked with:
+
+**DELETE** /api/v{version}/schema/silo/passkey/{passKey}
+
+To retrieve the list of Pass Keys on a silo, call:
+
+**GET** /api/v{version}/schema/silo
+
+If the pass keys are listed by a Master Pass Key, all Pass Keys are returned. If this call is made with a standard Pass Key then only the current Pass Key is validated and returned.
 
 It should be noted that the use of Pass Keys on a Silo is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, it is recommended to upgrade to a tenant-based subscription.
 
@@ -26,7 +42,13 @@ It might be that ACLs need to be used for user access. An ACL can assign permiss
 
 Note that for these to be recognised by ChiRhos, these permissions need to be set as above, in lowercase. If you want to use your own permissions with the same name, simply capitalise it differently (e.g. 'Update' instead of 'update')
 
-To apply the ACL, the HTTP header for the call takes the following parameters:
+To apply an ACL to an item, you can call:
+
+**PUT** /api/v{version}/security/acl/{type}/{id}
+
+To retrieve the ACL details for an item, you can add the 'includeMetadata=true' pair to the query string of any retrieval call.
+
+For any subsequent calls you make to data that has been secured, the HTTP header for the call takes the following parameters:
 * userId
   * This *mandatory* parameter is the user ID of the user for which the ACL will be checked. Note that this is not the same user as the machine-to-machine token but a user ID that is passed in purely for the purposes of security and logging. It is required but not checked for validity as this value is important to you and not to ChiRhos. In the case where you are not sending real user IDs you can set this to any value, e.g 'system'
 * roleIds
@@ -43,6 +65,8 @@ When setting an ACL, you can set a boolean flag 'useAclForChildren' to specify t
 ## Inferred Read
 
 Sometimes you may want to allow a child/descendant item to allow read on a parent item. For example, you might have an organisation with different departments. If you add read permission to the department you can read it, but not the parent organisation. Enabling inferred read on the ACL on the parent item will allow anyone to read it who has read permission to one of it's child/descendant items.
+
+To enable this, set the boolean flag 'allowInferredRead' on an item's ACL. When that item is retrieved, ChiRhos will check to see if any of the descendants of that item would allow read access.
 
 Note that inferred read will only give read permissions to the parent, and not other children. In order words, in the example given if you had read permission to a department and inferred read to the parent then you would not get inferred read to the other departments.
 
