@@ -18,6 +18,9 @@ Form:
 * client_secret: y658Q~PJDt92Ac1I_GCIWi0BJyItiwmH71eEBaiD
 * scope: https://core.chirhos.net/.default
 
+This will return an access token for use as a Bearer token to subsequent calls in the Authorization HTTP header:
+* Authorization: Bearer [Access Token]
+
 The sandbox endpoint is usually fairly close to production in terms of service features and stability. However, the sandbox has no guaranteed availability and has significant data limits. It can be reached at:
 
 **https://core-sandbox.chirhos.net**
