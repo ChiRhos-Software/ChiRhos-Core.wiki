@@ -83,16 +83,24 @@ There are several types of query.
 
 ### Item Query
 
-An item query returns a list of items that can be paged and sorted.
+An item query returns a list of items that can be paged and sorted:
+
+**POST** /api/v{version}/query/{type}/items
 
 ### Count Query
 
 A count query returns a count of items that match the filter sets.
 
+**POST** /api/v{version}/query/{type}/items/count
+
 ### Aggregate Query
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets.
 
+**POST** /api/v{version}/query/{type}/items/count
+
 ### Aggregate Query (Grouped)
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets, and groups them by given properties.
+
+**POST** /api/v{version}/query/{type}/items/count
