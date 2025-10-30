@@ -7,13 +7,46 @@ Although all data in ChiRhos is access controlled, there are cases where you may
 
 ## Creating Gates
 
+To create a gate, use the call:
+
+**PUT** /api/v{version}/security/gate/item
+
 A gate can be created for:
 
 * Everything in a silo
+  * Omit the gated type and gated id in the gate
 * Everything of a type
+  * Include the gated type but omit the gated id in the gate
 * Just one item
+  * Include the gated type and gated id in the gate
 
-A gate can optionally be time-bound. For example, you could block everything of a type just for a specified time period. 
+A gate can optionally also be time-bound. For example, you could block everything of a type just for a specified time period. 
+
+## Retrieving Gates
+
+Gates of the different levels (silo, type, id) can be retrieved with the following calls:
+
+**GET** /api/v{version}/security/gate/item
+
+**GET** /api/v{version}/security/gate/item/{type}
+
+**GET** /api/v{version}/security/gate/item/{type}/{id}
+
+## Gate history
+
+For auditing, you can get the history of a gate by calling:
+
+**GET** /api/v{version}/security/gate/history/{gateId}
+
+The gate ID can be retrieved by using the calls in the 'Retrieving Gates' section above.
+
+## Deleting a gate
+
+A gate can be deleted by calling:
+
+**DELETE** /api/v{version}/security/gate/item/{gateId}
+
+The gate ID can be retrieved by using the calls in the 'Retrieving Gates' section above.
 
 ## Bypassing Gates
 
