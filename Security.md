@@ -4,11 +4,11 @@ Once the connection is established, that token gives access to all functions wit
 
 ## Silo Pass Keys
 
-For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), you will receive *two* sets of tenant credentials. One (the 'silo administrator' will give access to all silos. For the other set of credentials, and for subscriptions that share tenant credentials (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
+For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), you will receive *two* sets of tenant credentials. One (the 'Silo Administrator' will give access to all silos. For the other set of credentials, and for subscriptions that share tenant credentials (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
 
 **PUT** /api/v{version}/schema/silo
 
-**Do not lose your Master Pass Key as it cannot be retrieved and your data may be no longer accessible!**
+**Do not lose your Master Pass Key for silos in a shared tenant as it cannot be retrieved and your data may be no longer accessible!**
 
 When you have a Master Pass Key you can create other Master Pass Keys and also standard Pass Keys. A standard Pass Key can be used for everything except viewing and revoking Pass Keys. It is recommended to create these and distribute them rather than a Master Pass Key, so that they can be revoked as needed.
 
