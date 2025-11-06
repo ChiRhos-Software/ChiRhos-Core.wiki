@@ -24,7 +24,7 @@ To retrieve the list of Pass Keys on a silo, call:
 
 **GET** /api/v{version}/schema/silo
 
-If the pass keys are listed by the Silo Administrator credentials on a dedicated tenant or with a Master Pass Key, all Pass Keys are returned. If this call is made with a standard Pass Key then only the current Pass Key is validated and returned.
+If the pass keys are listed for a silo by the Silo Administrator credentials on a dedicated tenant or with a Master Pass Key, all Pass Keys are returned for that silo. If this call is made with a standard Pass Key then only the current Pass Key is validated and returned.
 
 It should be noted that the use of Pass Keys on a Silo with a shared tenant is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, it is recommended to upgrade to a tenant-based subscription.
 
