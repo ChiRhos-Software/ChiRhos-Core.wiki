@@ -4,7 +4,7 @@ Once the connection is established, that token gives access to all functions wit
 
 ## Silo Pass Keys
 
-For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), the tenant credentials give access to all silos. For subscriptions that share tenant credentials (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
+For subscriptions that have a dedicated tenant (such as Basic, Standard and Enterprise), you will receive *two* sets of tenant credentials. One (the 'silo administrator' will give access to all silos. For the other set of credentials, and for subscriptions that share tenant credentials (such as Free and Sandbox), a Silo Pass Key is required on every request. This will give access to the given silo. This Pass Key is sent as a HTTP header called 'passkey'. When you first create a Silo, a _Master Pass Key_ is issued. This has the ability to issue and revoke other Pass Keys.
 
 **PUT** /api/v{version}/schema/silo
 
@@ -24,9 +24,11 @@ To retrieve the list of Pass Keys on a silo, call:
 
 **GET** /api/v{version}/schema/silo
 
-If the pass keys are listed by a Master Pass Key, all Pass Keys are returned. If this call is made with a standard Pass Key then only the current Pass Key is validated and returned.
+If the pass keys are listed by the Silo Administrator credentials on a dedicated tenant or with a Master Pass Key, all Pass Keys are returned. If this call is made with a standard Pass Key then only the current Pass Key is validated and returned.
 
-It should be noted that the use of Pass Keys on a Silo is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, it is recommended to upgrade to a tenant-based subscription.
+It should be noted that the use of Pass Keys on a Silo with a shared tenant is not as secure as the client id/secret pairing on a tenant token, and ChiRhos do not guarantee the security of data stored using Pass Keys. For a fully secure experience, it is recommended to upgrade to a tenant-based subscription.
+
+When using a dedicated tenant, the primary security is using the client id/secret pairing and the Pass Keys for silos can be used as a double-layer of security when using the secondary client id/secret.
 
 ## Permissions and ACLs
 
