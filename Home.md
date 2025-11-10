@@ -42,4 +42,5 @@ Read more about the different features of ChiRhos in the following pages. If thi
 * [Querying](Querying)
 * [Relationships](Relationships)
 * [Security](Security)
+* [Traceability](Traceability)
 * [Usage Limits](Usage)
