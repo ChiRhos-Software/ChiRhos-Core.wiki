@@ -101,7 +101,7 @@ Note that due to the way GraphQL handles results, an array will always be return
 
 ## Querying
 
-For any query other than by ID, multiple items can be returned. Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
+For a query other than by ID or an aggregate, multiple items can be returned. Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
 
 **GET** /graphql
 (passing the query as a query string parameter)
@@ -249,6 +249,75 @@ In the query, there are various properties that can (or should) be passed. These
 When one of these properties is set in the Header and in the extensions, the header will always take priority. Note that when passing bypassSecurity in the extensions, it should be passed as as string, e.g. "true".
 
 There is also one 'variable' that can be passed in using GraphQL variables, 'includeDeleted'. This is a string variable set to either "true" or "false". If left blank or missing, it will default to false.
+
+## Aggregates
+
+When getting aggregates, the filters can still be defined. However, there are special filters that can be used on the root type:
+
+* count
+* sum
+* min
+* max
+* avg
+* groupBy
+
+Whenever any of these are used, the only property retrieved should be '_aggregates'. This is a special property that will be populated with the results of any aggregates.
+
+### Count
+
+When 'count' is specified, then sum, min, max and avg are ignored as these are property-based aggregates. The count argument is the name that should be used for the count, otherwise known as an 'as'. See the following example:
+
+```
+{
+    "query": "{ titanic(count:\"people\") { _aggregates } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
+}
+```
+
+You can also group counts by adding a 'groupBy' filter. The value of this filter has two parts separated by a colon; the first part is the property and the second is the 'as'. For example:
+
+```
+{
+    "query": "{ titanic(count:\"people\",groupBy:\"Sex:sex\") { _aggregates } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
+}
+```
+
+### Sum/Min/Max/Avg
+
+All of these aggregates are used together, and you can specify one or more of them at the same time. The filters consist of two parts, the property and the 'as', separated by a colon. The property must be numeric for this feature to work as expected. For example:
+
+```
+{
+    "query": "{ titanic(avg:\"Fare:fare\") { _aggregates } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
+}
+```
+
+You can also group by, as with the count aggregation. For example:
+
+```
+{
+    "query": "{ titanic(avg:\"Fare:fare\",groupBy:\"Sex:sex\") { _aggregates } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
+}
+```
 
 ## Query UI
 
