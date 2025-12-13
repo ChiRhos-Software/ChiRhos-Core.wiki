@@ -97,6 +97,8 @@ To get a single item by ID, pass in a single filter for 'id', e.g. if the 'passe
 }
 ```
 
+Note that due to the way GraphQL handles results, an array will always be returned, however it will contain either no items or a single item according to the ID passed in.
+
 ## Querying
 
 For any query other than by ID, multiple items can be returned. Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
