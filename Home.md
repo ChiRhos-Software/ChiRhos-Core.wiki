@@ -39,7 +39,7 @@ Read more about the different features of ChiRhos in the following pages. If thi
 * [Bulk Loading](Bulk)
 * [Gates](Gates)
 * [Basic Data Storage](Items)
-* [Querying: ChiRhos JSON Query Language](Querying)
+* [Querying: ChiRhos JSON Query Language](Querying:-ChiRhos-JSON-Query-Language)
 * [Querying: GraphQL](GraphQL)
 * [Relationships](Relationships)
 * [Security](Security)
