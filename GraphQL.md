@@ -1,0 +1,229 @@
+Although the built-in CJQL is native, powerful and flexible, there are times where use of a standard query language could be useful. For that purpose, ChiRhos also supports querying using the standard [Graph QL](https://graphql.org/).
+
+## Schema
+
+Because ChiRhos is inherently schema-less, and GraphQL is inherently based on defining a schema and queries, a special schema definition language is provided. GraphQL does have it's own schema language called the Schema Definition Language (SDL), however it has limitations that don't make it a good fit for generic data types that can be used in ChiRhos. These limitations are things such as:
+
+* Lack of support for case-sensitive properties as SDL recommends (if not enforces) camelCase
+* Lack of support for dictionaries
+
+Before a query is made therefore, the schema for your types needs to be provided using the JSON Simple Schema Language (JSSL). This simplified schema language uses a more natural JSON format and, crucially, does not force camelCase. This means that GraphQL queries can either be made in camelCase or using case-sensitive [compound filters](#compound-filters).
+
+The JSSL format consists of a JSON Dictionary with the key being the type name and the value being an object with two properties: Schema and Classes. The Schema is the main definition, with essentially a copy of the JSON properties within it, only with the values being replaced with one of the type values:
+
+### Scalar Types
+
+* Integer
+* ID (a string used as an identifier, such as a GUID)
+* String
+* Decimal
+* Float
+* Boolean
+* DateTime
+
+### Array Types
+
+The following array types are also supported:
+
+* [Integer]
+* [ID]
+* [String]
+* [Decimal]
+* [Float]
+* [DateTime]
+
+Note that [Boolean] is not supported as logically this would not be a useful property.
+
+### Special Types
+
+You can also use one of the two special types:
+
+* Dictionary
+* _ClassName_
+* [_ClassName_]
+
+Because GraphQL does not natively support the concept of dictionaries, they can be queried but only using [compound filters](#compound-filters). If you are nesting another class type, then you need to declare it in the Classes property, and then it can be referenced by type name in the _ClassName_ of the main schema.
+
+Below is a sample of a JSDL:
+
+```
+{
+    "Titanic": {
+        "Schema": {
+            "PassengerId": "Integer",
+            "Survived": "Integer",
+            "Pclass": "Integer",
+            "Name": "String",
+            "Sex": "String",
+            "Age": "String",
+            "SibSp": "Integer",
+            "Parch": "Integer",
+            "Ticket": "String",
+            "Fare": "Decimal",
+            "Cabin": "String",
+            "Embarked": "String",
+            "Colours": "[String]",
+            "Pets": "[Pet]",
+            "Valuables": "Dictionary"
+        },
+        "Classes": {
+            "Pet": {
+                "Type": "String",
+                "Name": "String"
+            }
+        }
+    }
+}
+```
+
+The schema is set by calling the following endpoint:
+
+*POST* /graphql/schema
+
+## Querying
+
+Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
+
+*GET* /graphql
+(passing the query as a query string parameter)
+
+*POST* /graphql
+(passing the query in the body)
+
+The POST version is recommended. Whichever is used, the query can use any of the following filters:
+
+### Standard Filters
+
+**String or ID properties**
+
+* anyof
+* contains
+* containscaseinsensitive
+* equal
+* equalcaseinsensitive
+* isnull
+* searchcontains
+* searchcontainsany
+* searchcontainsall
+
+You can also use the 'not' versions of these, which use the GraphQL convention of an 'n' prefix:
+
+* nanyof
+* ncontainscaseinsensitive
+* nequal
+* nequalcaseinsensitive
+* nisnull
+* nsearchcontains
+* nsearchcontainsany
+* nsearchcontainsall
+
+**Int, Float, Decimal or DateTime properties**
+
+* anyof
+* lessthan
+* lessthanorequal
+* equal
+* greaterthanorequal
+* greaterthan
+* isnull
+* nanyof
+* nlessthan
+* nlessthanorequal
+* nequal
+* ngreaterthanorequal
+* ngreaterthan
+* nisnull
+
+**Boolean properties**
+
+* equal
+* isnull
+* nequal
+* nisnull
+
+**Array properties**
+
+* any
+* all
+* within
+* isnull
+* nany
+* nall
+* nwithin
+* nisnull
+
+The function of all these filters is the same as for querying using the [CJQL](Querying), and what each filter does can be found detailed in that documentation.
+
+### Compound Filters
+
+Although standard GraphQL 'nested' property filters can be used, there are times where a query may want to define a property filter at a higher level. One case where this would be used is for dictionaries, where GraphQL queries cannot 'understand' them as they are schema-less. In this case, a compound filter can be used to target a property 'unknown' to the schema. For example, let's say that we are querying some JSON that has the following snippet, based on the JSSL above:
+
+```
+{
+    ...
+    "Valuables": {
+        "Necklace": {
+            "Metal": "Gold"
+        },
+        "Bracelet": {
+            "Metal": "Silver"
+        }
+    }
+    ...
+}
+
+```
+
+As 'Valuables' is a dictionary, there is no way of getting to the properties within using a standard GraphQL query. However, we can query it with a _compound filter_. This both specifies the property and type, as well as the specific filter needed. The filter itself is one of the following:
+
+* string
+* integer
+* decimal
+* boolean
+* stringarray
+* integerarray
+* decimalarray
+
+For the purposes of a compound filter, decimal also covers other floating-point properties such as float and double.
+
+The value of the filter is a compound consisting of the filter type followed by the filter value, separated by a colon. So, for example, to query the example above the following could be used:
+
+```
+{
+    "query": "{ titanic(string:\"Valuables.Necklace.Metal:equal:Gold\") { name, valuables } }"
+}
+```
+
+Note the escaping of the quote needed so that the value will be passed in correctly. This filter says that the property 'Valuables.Necklace.Metal' is a string and that the query is looking for where it is 'equal' to 'Gold'. As can be seen, this compound filter goes 'into' the dictionary.
+
+Compound filters can be used for _any_ property, not just dictionary properties. However, they do have some differences to standard GraphQL queries:
+
+* The property definition is case-sensitive
+* As they are using an 'unknown' property to the schema, they are more prone to data errors
+
+### Extensions/Headers
+
+In the query, there are various properties that can (or should) be passed. These can either be passed in the GraphQL extensions or as HTTP headers:
+* silo
+* userId
+* bypassSecurity
+
+Note that when passing bypassSecurity in the extensions, it should be passed as as string, e.g. "true".
+
+## Query UI
+
+ChiRhos provides a built-in GraphQL explorer called [Altair](https://altairgraphql.dev/). To access the explorer, go to:
+
+*GET* /graphql/ui
+
+An authorisation pre-request script, headers and environments are already created for you. To get started:
+
+* Set the clientId and clientSecret in the Environments section (go to 'No environment -> Environments' in the top-right corner when you first start the Altair UI).
+* If needed, set a 'silo' header in the Set Headers section on the left-hand side
+* If needed, change the default set userId in the Set Headers section (defaults to 'altair-graphql')
+
+Once done, you should be able to click the 'refresh' icon next to Docs and load the schema, provided one has already been set for this silo. If it has not been set yet, you will get an error informing you.
+
+
+
+
