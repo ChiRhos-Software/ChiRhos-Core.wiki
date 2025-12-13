@@ -224,6 +224,7 @@ Compound filters can be used for _any_ property, not just dictionary properties.
 In the query, there are various properties that can (or should) be passed. These can either be passed in the GraphQL extensions or as HTTP headers:
 * silo
 * userId
+* roleIds
 * bypassSecurity
 
 Note that when passing bypassSecurity in the extensions, it should be passed as as string, e.g. "true".
@@ -238,6 +239,7 @@ An authorisation pre-request script, headers and environments are already create
 
 * Set the clientId and clientSecret in the Environments section (go to 'No environment -> Environments' in the top-right corner when you first start the Altair UI).
 * If needed, set a 'silo' header in the Set Headers section on the left-hand side
+* If needed, set a 'roleIds' header in the Set Headers section on the left-hand side
 * If needed, change the default set userId in the Set Headers section (defaults to 'altair-graphql')
 
 Once done, you should be able to click the 'refresh' icon next to Docs and load the schema, provided one has already been set for this silo. If it has not been set yet, you will get an error informing you.
