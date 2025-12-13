@@ -82,9 +82,24 @@ The schema is set by calling the following endpoint:
 
 **POST** /graphql/schema
 
+## Getting a Single Item
+
+To get a single item by ID, pass in a single filter for 'id', e.g. if the 'passengerId' was given as the ID property to ChiRhos:
+
+```
+{ 
+    "query": "{ titanic(id:\"39\") { passengerId, name } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
+}
+```
+
 ## Querying
 
-Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
+For any query other than by ID, multiple items can be returned. Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
 
 **GET** /graphql
 (passing the query as a query string parameter)
