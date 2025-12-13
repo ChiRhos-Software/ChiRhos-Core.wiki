@@ -226,8 +226,9 @@ In the query, there are various properties that can (or should) be passed. These
 * userId
 * roleIds
 * bypassSecurity
+* pointInTime
 
-Note that when passing bypassSecurity in the extensions, it should be passed as as string, e.g. "true".
+When one of these properties is set in the Header and in the extensions, the header will always take priority. Note that when passing bypassSecurity in the extensions, it should be passed as as string, e.g. "true".
 
 ## Query UI
 
