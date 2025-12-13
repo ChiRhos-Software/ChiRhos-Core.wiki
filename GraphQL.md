@@ -297,7 +297,7 @@ All of these aggregates are used together, and you can specify one or more of th
 
 ```
 {
-    "query": "{ titanic(avg:\"Fare:fare,Pclass:passenger-class\") { _aggregates } }",
+    "query": "{ titanic(avg:\"Fare:fare,Pclass:passengerClass\") { _aggregates } }",
     "extensions": {
         "silo": "sample",
         "userId": "graphql-user",
