@@ -1,4 +1,4 @@
-Although the built-in CJQL is native, powerful and flexible, there are times where use of a standard query language could be useful. For that purpose, ChiRhos also supports querying using the standard [Graph QL](https://graphql.org/).
+Although the built-in CJQL is native, powerful and flexible, there are times where use of a standard query language could be useful. For that purpose, ChiRhos also supports querying using the standard [Graph QL](https://graphql.org). Nearly all of the CJQL functions are available in GraphQL, with the exception of some more advanced features (such as the ability to use 'Or' filters).
 
 ## Schema
 
