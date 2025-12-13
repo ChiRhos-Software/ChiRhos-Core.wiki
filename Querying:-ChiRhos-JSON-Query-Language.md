@@ -1,4 +1,4 @@
-Querying in ChiRhos uses a JSON format to define the query as a set of filters. All the filters within each set are an 'and'. For example, if you were querying for a 'FirstName' of 'John' and a 'LastName' of 'Smith' in the same set of filters then it would only find records for John Smith, and not John Jones or Steve Smith. However, you can have more than one set of filters and 'or' them together in the same query. So you could have a 'FirstName' of 'John' in one 'or' set and a 'LastName' of 'Smith' in the other 'or' set. This would then match John Smith, John Jones and Steve Smith.
+Querying in ChiRhos with the ChiRhos JSON Query Language ('CJQL') uses a JSON format to define the query as a set of filters. All the filters within each set are an 'and'. For example, if you were querying for a 'FirstName' of 'John' and a 'LastName' of 'Smith' in the same set of filters then it would only find records for John Smith, and not John Jones or Steve Smith. However, you can have more than one set of filters and 'or' them together in the same query. So you could have a 'FirstName' of 'John' in one 'or' set and a 'LastName' of 'Smith' in the other 'or' set. This would then match John Smith, John Jones and Steve Smith.
 
 ## Filters
 
@@ -79,7 +79,7 @@ The following filters are supported in ChiRhos:
 
 ## Types of Query
 
-There are several types of query.
+There are several types of CJQL query.
 
 ### Item Query
 
