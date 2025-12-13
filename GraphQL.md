@@ -261,7 +261,7 @@ When getting aggregates, the filters can still be defined. However, there are sp
 * avg
 * groupBy
 
-Whenever any of these are used, the only property retrieved should be '_aggregates'. This is a special property that will be populated with the results of any aggregates.
+Whenever any of these are used, the special property '_aggregates' should be specified. This will be populated with the results of any aggregates. Other properties can be specified for use as a filter if needed, and compound filters aren't preferred, but they will show in the results as 'null'.
 
 ### Count
 
