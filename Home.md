@@ -4,7 +4,7 @@ In this wiki you will find an overview of ChiRhos Core as well as details of the
 
 ChiRhos is a high-performance enterprise-strength point-in-time store, able to store both documents (in JSON form) and assets (binary). In ChiRhos, time is treated as a 'first-class citizen'. All retrieval API calls for data (documents or assets) are able to take a point-in-time as a parameter, in which case the data returned will be shown exactly as it was at that point, _including restrictions applied using point-in-time access rights_. In other words, not only do you see the data as it was, but you only see what that person could see at that time.
 
-At the simplest level, ChiRhos can be treated as a document store with powerful querying. There are two supported query languages, the powerful built-in ChiRhos JSON Query Language (CJQL) or using the standard [https://graphql.org/](GraphQL). For more advanced usage features such as access control lists, data gates, relationships and assets can be used to structure and enrich the data.
+At the simplest level, ChiRhos can be treated as a document store with powerful querying. There are two supported query languages, the powerful built-in ChiRhos JSON Query Language (CJQL) or using the standard [GraphQL](https://graphql.org/). For more advanced usage features such as access control lists, data gates, relationships and assets can be used to structure and enrich the data.
 
 ## Getting Started
 
@@ -38,9 +38,9 @@ Read more about the different features of ChiRhos in the following pages. If thi
 * [Basic Concepts](Basic)
 * [Bulk Loading](Bulk)
 * [Gates](Gates)
-* [Items](Items) (Basic data storage)
-* [Querying](Querying with ChiRhos JSON Query Language)
-* [GraphQL](Querying with GraphQL)
+* [Basic Data Storage](Items)
+* [Querying: ChiRhos JSON Query Language](Querying)
+* [Querying: GraphQL](GraphQL)
 * [Relationships](Relationships)
 * [Security](Security)
 * [Traceability](Traceability)
