@@ -293,11 +293,11 @@ You can also group counts by adding a 'groupBy' filter. The value of this filter
 
 ### Sum/Min/Max/Avg
 
-All of these aggregates are used together, and you can specify one or more of them at the same time. The filters consist of two parts, the property and the 'as', separated by a colon. The property must be numeric for this feature to work as expected. For example:
+All of these aggregates are used together, and you can specify one or more of them at the same time. Each aggregate can also have a comma-delimited list of items which consist of two parts, the property and the 'as', separated by a colon. The property must be numeric for this feature to work as expected. For example:
 
 ```
 {
-    "query": "{ titanic(avg:\"Fare:fare\") { _aggregates } }",
+    "query": "{ titanic(avg:\"Fare:fare,Pclass:passenger-class\") { _aggregates } }",
     "extensions": {
         "silo": "sample",
         "userId": "graphql-user",
