@@ -239,6 +239,7 @@ Compound filters can be used for _any_ property, not just dictionary properties.
 ### Extensions/Headers
 
 In the query, there are various properties that can (or should) be passed. These can either be passed in the GraphQL extensions or as HTTP headers:
+
 * silo
 * userId
 * roleIds
@@ -246,6 +247,8 @@ In the query, there are various properties that can (or should) be passed. These
 * pointInTime
 
 When one of these properties is set in the Header and in the extensions, the header will always take priority. Note that when passing bypassSecurity in the extensions, it should be passed as as string, e.g. "true".
+
+There is also one 'variable' that can be passed in using GraphQL variables, 'includeDeleted'. This is a string variable set to either "true" or "false". If left blank or missing, it will default to false.
 
 ## Query UI
 
