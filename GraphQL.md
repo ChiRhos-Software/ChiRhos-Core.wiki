@@ -76,18 +76,20 @@ Below is a sample of a JSDL:
 }
 ```
 
+Note the use of the 'Pet' class in the Schema, and the matching 'Pet' class defined in Classes. You can nest multiple class types, however every class type used must be declared.
+
 The schema is set by calling the following endpoint:
 
-*POST* /graphql/schema
+**POST** /graphql/schema
 
 ## Querying
 
 Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
 
-*GET* /graphql
+**GET** /graphql
 (passing the query as a query string parameter)
 
-*POST* /graphql
+**POST** /graphql
 (passing the query in the body)
 
 The POST version is recommended. Whichever is used, the query can use any of the following filters:
@@ -152,7 +154,18 @@ You can also use the 'not' versions of these, which use the GraphQL convention o
 * nwithin
 * nisnull
 
-The function of all these filters is the same as for querying using the [CJQL](Querying), and what each filter does can be found detailed in that documentation.
+The function of all these filters is the same as for querying using the [CJQL](Querying), and what each filter does can be found detailed in that documentation. A simple query with a filter might be as follows:
+
+```
+{ 
+    "query": "{ titanic { name(contains:\"Owen\") } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
+}
+```
 
 ### Compound Filters
 
@@ -190,7 +203,12 @@ The value of the filter is a compound consisting of the filter type followed by 
 
 ```
 {
-    "query": "{ titanic(string:\"Valuables.Necklace.Metal:equal:Gold\") { name, valuables } }"
+    "query": "{ titanic(string:\"Valuables.Necklace.Metal:equal:Gold\") { name, valuables } }",
+    "extensions": {
+        "silo": "sample",
+        "userId": "graphql-user",
+        "bypassSecurity": "true"
+    }
 }
 ```
 
@@ -214,7 +232,7 @@ Note that when passing bypassSecurity in the extensions, it should be passed as 
 
 ChiRhos provides a built-in GraphQL explorer called [Altair](https://altairgraphql.dev/). To access the explorer, go to:
 
-*GET* /graphql/ui
+**GET** /graphql/ui
 
 An authorisation pre-request script, headers and environments are already created for you. To get started:
 
