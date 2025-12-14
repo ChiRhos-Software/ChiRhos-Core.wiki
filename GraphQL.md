@@ -109,16 +109,30 @@ For a query other than by ID or an aggregate, multiple items can be returned. Qu
 **POST** /graphql
 (passing the query in the body)
 
-The POST version is recommended. Querying supports pagination, with the following two arguments able to be passed on the root type:
+The POST version is recommended.
+
+### Pagination
+
+Querying supports pagination, with the following two arguments able to be passed on the root type:
 
 * page
 * pageSize
 
 The page must be a value greater than zero, and it defaults to 1 if omitted. The pageSize must be a number between 1 and 1000, and it defaults to 100 if omitted.
 
-The query can use any of the following filters:
+### Sorting
+
+Querying supports sorting, with the following argument able to be passed in to the root type:
+
+* orderBy
+
+The orderBy clause contains a comma-delimited list of fully-resolved properties, separated with a colon from the ascending or descending indicator. e.g.
+
+_orderBy:"property1:ascending,property2:descending"_
 
 ### Standard Filters
+
+The query can use any of the following filters:
 
 **String or ID properties**
 
