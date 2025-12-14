@@ -130,6 +130,8 @@ The orderBy clause contains a comma-delimited list of fully-resolved properties,
 
 _orderBy:"property1:ascending,property2:descending"_
 
+Note that the property name is dot-separated and case sensitive according to the _original_ data, not the camelCased GraphQL schema.
+
 ### Standard Filters
 
 The query can use any of the following filters:
@@ -256,6 +258,7 @@ Compound filters can be used for _any_ property, not just dictionary properties.
 
 * The property definition is case-sensitive
 * As they are using an 'unknown' property to the schema, they are more prone to data errors
+* The property name is dot-separated and case sensitive according to the _original_ data, not the camelCased GraphQL schema
 
 ### Extensions/Headers
 
