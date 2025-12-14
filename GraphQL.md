@@ -109,7 +109,14 @@ For a query other than by ID or an aggregate, multiple items can be returned. Qu
 **POST** /graphql
 (passing the query in the body)
 
-The POST version is recommended. Whichever is used, the query can use any of the following filters:
+The POST version is recommended. Querying supports pagination, with the following two arguments able to be passed on the root type:
+
+* page
+* pageSize
+
+The page must be a value greater than zero, and it defaults to 1 if omitted. The pageSize must be a number between 1 and 1000, and it defaults to 100 if omitted.
+
+The query can use any of the following filters:
 
 ### Standard Filters
 
