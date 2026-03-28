@@ -9,13 +9,16 @@ The following filters are supported in ChiRhos:
   * Gets all items which have the given value within the given array property
   * This is the effective opposite of 'any of'
   * e.g. _property value \[1,2,3\] has filter value 2 within it_
+  * This supports nested object checking as a value, e.g.: { "Colour": { "Hair": "Black" } }
 * Any
   * Gets all items which have any of the given values within the given array property
   * This is the effectively an intersect
   * e.g. _property value \[1,2,3\] has any of filter values \[2,3,4\]_
+  * Does _not_ support nested object checking - must be a scalar value
 * All
   * Gets all items which have all of the given values within the given array property
   * e.g. _property value \[1,2,3\] has all of filter values \[2,3\]_
+  * Does _not_ support nested object checking - must be a scalar value
 
 ### When querying single properties of any type (e.g. string, int etc.)
 * Is Null
