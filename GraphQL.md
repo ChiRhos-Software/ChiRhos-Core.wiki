@@ -17,6 +17,105 @@ The schema is set by calling the following endpoint:
 
 For example, _/schema/type/json/titanic_
 
+A sample schema is shown below.
+
+```
+{
+  "$id": "sample://titanic",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Generated schema for Root",
+  "type": "object",
+  "properties": {
+    "PassengerId": {
+      "type": "number"
+    },
+    "Survived": {
+      "type": "number"
+    },
+    "Pclass": {
+      "type": "number"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Sex": {
+      "type": "string"
+    },
+    "Age": {
+      "type": "string"
+    },
+    "SibSp": {
+      "type": "number"
+    },
+    "Parch": {
+      "type": "number"
+    },
+    "Ticket": {
+      "type": "string"
+    },
+    "Fare": {
+      "type": "number"
+    },
+    "Cabin": {
+      "type": "string"
+    },
+    "Embarked": {
+      "type": "string"
+    },
+    "Colours": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "Pets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Type": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "Type",
+          "Name"
+        ]
+      }
+    },
+    "PetDict": {
+      "type": "object",
+      "properties": {}
+    },
+    "Valuables": {
+      "type": "object",
+      "properties": {}
+    },
+    "Quotes":{
+        "type": "array",
+        "items": {
+            "$ref": "#/definitions/quote"
+        }
+    }
+  },
+  "definitions":
+  {
+    "quote":
+    {
+        "properties":{
+            "Saying":{
+                "type": "string"
+            }
+        }
+    }
+  }
+}
+```
+
+
 ## Getting a Single Item
 
 To get a single item by ID, pass in a single filter for 'id', e.g. if the 'passengerId' was given as the ID property to ChiRhos:
@@ -144,7 +243,7 @@ The function of all these filters is the same as for querying using the [CJQL](Q
 
 ### Compound Filters
 
-Although standard GraphQL 'nested' property filters can be used, there are times where a query may want to define a property filter at a higher level. One case where this would be used is for dictionaries, where GraphQL queries cannot 'understand' them as they are schema-less. In this case, a compound filter can be used to target a property 'unknown' to the schema. For example, let's say that we are querying some JSON that has the following snippet, based on the JSSL above:
+Although standard GraphQL 'nested' property filters can be used, there are times where a query may want to define a property filter at a higher level. One case where this would be used is for dictionaries, where GraphQL queries cannot 'understand' them as they are schema-less. In this case, a compound filter can be used to target a property 'unknown' to the schema. For example, let's say that we are querying some JSON that has the following snippet:
 
 ```
 {
@@ -162,7 +261,7 @@ Although standard GraphQL 'nested' property filters can be used, there are times
 
 ```
 
-As 'Valuables' is a dictionary, there is no way of getting to the properties within using a standard GraphQL query. However, we can query it with a _compound filter_. This both specifies the property and type, as well as the specific filter needed. The filter itself is one of the following:
+If 'Valuables' is a dictionary, there is no way of getting to the properties within using a standard GraphQL query. However, we can query it with a _compound filter_. This both specifies the property and type, as well as the specific filter needed. The filter itself is one of the following:
 
 * string
 * integer
