@@ -7,80 +7,15 @@ Because ChiRhos is inherently schema-less, and GraphQL is inherently based on de
 * Lack of support for case-sensitive properties as SDL recommends (if not enforces) camelCase
 * Lack of support for dictionaries
 
-Before a query is made therefore, the schema for your types needs to be provided using the JSON Simple Schema Language (JSSL). This simplified schema language uses a more natural JSON format and, crucially, does not force camelCase. This means that GraphQL queries can either be made in camelCase or using case-sensitive [compound filters](#compound-filters).
+Before a query is made therefore, the schema for your types needs to be provided using a standard JSON Schema. This schema language uses a more natural JSON format and, crucially, does not force camelCase. This means that GraphQL queries can either be made in camelCase or using case-sensitive [compound filters](#compound-filters).
 
-The JSSL format consists of a JSON Dictionary with the key being the type name and the value being an object with two properties: Schema and Classes. The Schema is the main definition, with essentially a copy of the JSON properties within it, only with the values being replaced with one of the type values:
-
-### Scalar Types
-
-* Integer
-* ID (a string used as an identifier, such as a GUID)
-* String
-* Decimal
-* Float
-* Boolean
-* DateTime
-
-### Array Types
-
-The following array types are also supported:
-
-* [Integer]
-* [ID]
-* [String]
-* [Decimal]
-* [Float]
-* [DateTime]
-
-Note that [Boolean] is not supported as logically this would not be a useful property.
-
-### Special Types
-
-You can also use one of the two special types:
-
-* Dictionary
-* _ClassName_
-* [_ClassName_]
-
-Because GraphQL does not natively support the concept of dictionaries, they can be queried but only using [compound filters](#compound-filters). If you are nesting another class type, then you need to declare it in the Classes property, and then it can be referenced by type name in the _ClassName_ of the main schema.
-
-Below is a sample of a JSDL:
-
-```
-{
-    "Titanic": {
-        "Schema": {
-            "PassengerId": "Integer",
-            "Survived": "Integer",
-            "Pclass": "Integer",
-            "Name": "String",
-            "Sex": "String",
-            "Age": "String",
-            "SibSp": "Integer",
-            "Parch": "Integer",
-            "Ticket": "String",
-            "Fare": "Decimal",
-            "Cabin": "String",
-            "Embarked": "String",
-            "Colours": "[String]",
-            "Pets": "[Pet]",
-            "Valuables": "Dictionary"
-        },
-        "Classes": {
-            "Pet": {
-                "Type": "String",
-                "Name": "String"
-            }
-        }
-    }
-}
-```
-
-Note the use of the 'Pet' class in the Schema, and the matching 'Pet' class defined in Classes. You can nest multiple class types, however every class type used must be declared.
+More information on the schema format and capabilities can be found [in the JSON Schema documentation](https://json-schema.org/).
 
 The schema is set by calling the following endpoint:
 
-**POST** /graphql/schema
+**POST** /schema/type/json/[Type]
+
+For example, /schema/type/json/titanic
 
 ## Getting a Single Item
 
@@ -259,6 +194,20 @@ Compound filters can be used for _any_ property, not just dictionary properties.
 * The property definition is case-sensitive
 * As they are using an 'unknown' property to the schema, they are more prone to data errors
 * The property name is dot-separated and case sensitive according to the _original_ data, not the camelCased GraphQL schema
+
+### Nested object arrays
+
+There is a specific use-case not easily supported in GraphQL where there is an array of objects. In this case, it is hard to query as it is not clear which of the entries in the array are being referred to. As support is limited, there is a special argument provided called:
+
+**anyEqual**
+
+When this argument is used, a full object is passed in for partial matching. For example, the following query would look in a 'Quotes' array of objects to find one that contains a specific saying:
+
+```
+{ titanic { passengerId, name, quotes(anyEqual:{ Saying:"Write a letter" }) { saying } } }
+```
+
+Note that the object passed in will be partial matched - that is to say, it doesn't have to match ALL properties of the object, only the ones passed in. You can pass multiple properties in if you wish to match on multiple and ALL provided properties need to match for an entity to be returned (although properties not passed in do not need to match).
 
 ### Extensions/Headers
 
