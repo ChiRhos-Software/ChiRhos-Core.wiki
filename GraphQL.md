@@ -197,11 +197,12 @@ Compound filters can be used for _any_ property, not just dictionary properties.
 
 ### Nested object arrays
 
-There is a specific use-case not easily supported in GraphQL where there is an array of objects. In this case, it is hard to query as it is not clear which of the entries in the array are being referred to. As support is limited, there is a special argument provided called:
+There is a specific use-case not easily supported in GraphQL where there is an array of objects. In this case, it is hard to query as it is not clear which of the entries in the array are being referred to. As support is limited, there are two special arguments provided called:
 
-**anyEqual**
+* anyEqual
+* nanyEqual
 
-When this argument is used, a full object is passed in for partial matching. For example, the following query would look in a 'Quotes' array of objects to find one that contains a specific saying:
+The 'n' prefix indicates the 'not' version of the argument. When these arguments are used, a full object is passed in for partial matching. For example, the following query would look in a 'Quotes' array of objects to find one that contains a specific saying:
 
 ```
 { titanic { passengerId, name, quotes(anyEqual:{ Saying:"Write a letter" }) { saying } } }
