@@ -2,7 +2,7 @@ Although the built-in CJQL is native, powerful and flexible, there are times whe
 
 ## Schema
 
-Because ChiRhos is inherently schema-less, and GraphQL is inherently based on defining a schema and queries, a special schema definition language is provided. GraphQL does have it's own schema language called the Schema Definition Language (SDL), however it has limitations that don't make it a good fit for generic data types that can be used in ChiRhos. These limitations are things such as:
+Because ChiRhos is inherently schema-less, and GraphQL is inherently based on defining a schema and queries, a schema definition language needs to be used to provide the schema. GraphQL does have it's own schema language called the Schema Definition Language (SDL), however it has limitations that don't make it a good fit for generic data types that can be used in ChiRhos. These limitations are things such as:
 
 * Lack of support for case-sensitive properties as SDL recommends (if not enforces) camelCase
 * Lack of support for dictionaries
