@@ -15,7 +15,7 @@ The schema is set by calling the following endpoint:
 
 **POST** /schema/type/json/[Type]
 
-For example, /schema/type/json/titanic
+For example, _/schema/type/json/titanic_
 
 ## Getting a Single Item
 
