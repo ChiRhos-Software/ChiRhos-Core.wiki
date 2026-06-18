@@ -105,6 +105,7 @@ A sample schema is shown below.
   {
     "quote":
     {
+        "type": "object",
         "properties":{
             "Saying":{
                 "type": "string"
