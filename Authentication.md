@@ -5,7 +5,7 @@ When you first use ChiRhos you will access the API via a client ID and client se
 
 ## Machine-to-Machine
 
-In an M2M scenario, the M2M token has privileged rights. For that reason, you would not expose the client ID and client secret to users within your organization. Rather, a user would typically authenticate against your organization's own IDP (such as Entra or Okta) to get a token and call your server application with that token (such as a JWT token in a Bearer header). The server application would validate the user and unwrap the user identifier, then get a M2M token from the ChiRhos-provided IDP using the client ID and client secret that only it knows. When calling ChiRhos, the server application would pass the M2M token received along with a **userId **HTTP header (and optional **roleIds **as well) which are unwrapped from the end user's token.
+In an M2M scenario, the M2M token has privileged rights. For that reason, you would not expose the client ID and client secret to users within your organization. Rather, a user would typically authenticate against your organization's own IDP (such as Entra or Okta) to get a token and call your server application with that token (such as a JWT token in a Bearer header). The server application would validate the user and unwrap the user identifier, then get a M2M token from the ChiRhos-provided IDP using the client ID and client secret that only it knows. When calling ChiRhos, the server application would pass the M2M token received along with a **userId** HTTP header (and optional **roleIds** as well) which are unwrapped from the end user's token.
 
 <img alt="idp_auth_chirhos_flow" src="https://github.com/user-attachments/assets/fd088994-cc1a-4990-b158-abd4e47e64fc" />
 
