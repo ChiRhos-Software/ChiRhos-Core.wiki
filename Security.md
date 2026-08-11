@@ -1,4 +1,4 @@
-ChiRhos is a highly secured system, and all API calls are authorized using machine-to-machine tokens. These tokens will identify which ChiRhos 'tenant' will be allocated to the call.
+ChiRhos is a highly secured system, and all API calls are authorized using machine-to-machine tokens (unless using Direct Authentication mode, see [Authentication](Authentication)). These tokens will identify which ChiRhos 'tenant' will be allocated to the call.
 
 Once the connection is established, that token gives access to all functions within the tenant (and hence all silos in that tenant too).
 
