@@ -33,6 +33,7 @@ For the sandbox, you will need to start by creating a Silo Master Pass Key. Read
 
 Read more about the different features of ChiRhos in the following pages. If this is your first time here, we suggest you start with [Basic Concepts](Basic).
 
+* [Authentication](Authentication)
 * [Administration](Administration)
 * [Assets](Assets)
 * [Basic Concepts](Basic)
