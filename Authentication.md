@@ -41,7 +41,7 @@ There is one 'special' role that can be assigned to users when in Direct Authent
 
 This can either be assigned as a role claim in the Bearer token created by your IDP, or it can be 'injected' by adding the user ID to the list of Administrators when configuring the silo authentication. Any user with that role - whether assigned by the IDP or injected later - will have the same rights to manage the silo as the master pass key of the silo.
 
-Note that even with Direct Authentication enabled, there will always be at least one master pass key assigned as it can be used for recovery if, for example, the IDP changes or is unavailable.
+Note that even with Direct Authentication enabled, there will always be at least one master pass key assigned as it can be used along with an M2M token for recovery if, for example, the IDP changes or is unavailable.
 
 
 
