@@ -19,15 +19,21 @@ In some circumstances you may not have a server application that you can utilize
 
 The advantage of this is that no M2M tokens are required (other than for enabling and configuring the Direct Authentication mode). Authentication is handled by ChiRhos against your own IDP, and authorization is via existing user ID and role ID claims.
 
-To support this mode, your IDP must use Open ID Connect and issue a JWT Bearer token that can be passed to ChiRhos. Your user's ID and any roles must be available within the JWT claims.
+To support this mode, your IDP must use Open ID Connect and issue a JWT Bearer token that can be passed to ChiRhos. Your user's ID and any roles must be available within the JWT claims. If you have multiple silos, you will need to configure each silo, and each silo currently only supports one external IDP. The configuration required is as follows:
+
+* Authority: This is the issuer of the token. This must match the issuer exactly (including casing and any trailing slashes)
+* Name Claim: The default claim type used for name is **http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier**. If the name identifier claim type (user ID) is different, then it can be specified.
+* Role Claim: The default claim type used for role is **http://schemas.microsoft.com/ws/2008/06/identity/claims/role** (typical for Entra). If the role identifier claim type is different, then it can be specified.
+* Enabled: A simple toggle to enable/disable this Direct Authentication.
+* Administrators: a list of user IDs to allow as silo administrators.
 
 To get the current configuration of the Direct Authentication mode for a silo, use the following endpoint:
 
-**GET** /api/v{version}/silo/authentication
+**GET** /api/v{version}/schema/silo/authentication
 
 To set the configuration, use:
 
-**PUT** /api/v{version}/silo/authentication
+**PUT** /api/v{version}/schema/silo/authentication
 
 There is one 'special' role that can be assigned to users when in Direct Authentication mode, that of 'Silo Admin'. This has the same effect as a Master Pass key when using standard M2M token mode. The actual role name used in the role claim is:
 
