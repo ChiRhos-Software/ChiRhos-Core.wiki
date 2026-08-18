@@ -1,4 +1,4 @@
-When you first use ChiRhos you will access the API via a client ID and client secret. Typically, this is utilised in a machine-to-machine (M2M) scenario and, if this is the architecture you are using, then this is how you may be accessing ChiRhos. It is important to consider whether this is the correct approach by assessing your needs around both _authentication_ and _authorization_.
+When you first use ChiRhos you will start by accessing the API via a client ID and client secret. Typically, this is utilised in a machine-to-machine (M2M) scenario and, if this is the architecture you are using, then this is how you may continue to access ChiRhos. It is important to consider whether this is the correct approach by assessing your needs around both _authentication_ and _authorization_.
 
 * Authentication: is the caller who they say they are?
 * Authorization: what is the caller allowed to do?
@@ -19,7 +19,7 @@ In some circumstances you may not have a server application that you can utilize
 
 The advantage of this is that no M2M tokens are required (other than for enabling and configuring the Direct Authentication mode). Authentication is handled by ChiRhos against your own IDP, and authorization is via existing user ID and role ID claims.
 
-To support this mode, your IDP must use Open ID Connect and issue a JWT Bearer token that can be passed to ChiRhos. Your user's ID and any roles must be available within the JWT claims. If you have multiple silos, you will need to configure each silo, and each silo currently only supports one external IDP. The configuration required is as follows:
+To support this mode, your IDP must use Open ID Connect and issue a JWT Bearer token that can be passed to ChiRhos. Your user's ID and any roles must be available within the JWT claims. If you have multiple silos, you will need to configure each silo. You can configure multiple external IDPs for one silo, but note that the user ID taken directly from any specified claim, and hence may not be unique across IDPs. The configuration required is as follows:
 
 * Authority: This is the issuer of the token. This must match the issuer exactly (including casing and any trailing slashes)
 * Name Claim: The default claim type used for name is **http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier**. If the name identifier claim type (user ID) is different, then it can be specified.
