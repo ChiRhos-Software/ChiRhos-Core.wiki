@@ -1,4 +1,4 @@
-Although all data in ChiRhos is access controlled, there are cases where you may want to block content. The item itself is still returned, but all it's properties are wiped (other than metadata). This could be for many reasons, such as:
+Although all data in ChiRhos is access controlled, there are cases where you may want to block content. The item itself is still returned, but all (or some) of it's properties are wiped (other than metadata). This could be for many reasons, such as:
 
 * To temporarily block all content retrieved.
 * To block a particular item for regulatory reasons.
@@ -51,3 +51,7 @@ The gate ID can be retrieved by using the calls in the 'Retrieving Gates' sectio
 ## Bypassing Gates
 
 All data that is gated is by default blocked. However, it may be necessary for some users to still see the gated data. For that reason, gated data has a permit list for users and roles. Any users on those lists will bypass the gate. Note that the *ACL*s are still applied. If a user cannot see the data at all, they cannot see it even if they are on a permit list for the gate. They must be able to read the item and be allowed through the gate.
+
+## Selective Gates
+
+If only certain paths are to be blocked (for example, personally identifiable information or sensitive data) then these can be blocked by specifying Paths on a gate. These are slash-delimited case-sensitive paths which, if present, will be removed from the returned data. Note that putting NO paths on a gate then treats that gate as a 'remove all'.
