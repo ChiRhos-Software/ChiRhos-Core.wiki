@@ -4,7 +4,7 @@ In this wiki you will find an overview of ChiRhos Core as well as details of the
 
 ChiRhos is a high-performance AI-enabled enterprise-strength point-in-time store, able to store both documents (in JSON form) and assets (binary). In ChiRhos, time is treated as a 'first-class citizen'. All retrieval API calls for data (documents or assets) are able to take a point-in-time as a parameter, in which case the data returned will be shown exactly as it was at that point, _including restrictions applied using point-in-time access rights_. In other words, not only do you see the data as it was, but you only see what that person could see at that time.
 
-At the simplest level, ChiRhos can be treated as a document store with powerful querying. There are two supported query languages, the powerful built-in ChiRhos JSON Query Language (CJQL) or using the standard [GraphQL](https://graphql.org/). You can also query data by asking questions using the [AI Chat](AI Chat). For more advanced usage features such as access control lists, data gates, relationships and assets can be used to structure and enrich the data.
+At the simplest level, ChiRhos can be treated as a document store with powerful querying. There are two supported query languages, the powerful built-in ChiRhos JSON Query Language (CJQL) or using the standard [GraphQL](https://graphql.org/). You can also query data by asking questions using the [AI Chat](AI-Chat). For more advanced usage features such as access control lists, data gates, relationships and assets can be used to structure and enrich the data.
 
 ## Getting Started
 
@@ -61,7 +61,7 @@ ChiRhos supports Open API. To start, you may want to look at the Open API docume
 Read more about the different features of ChiRhos in the following pages. If this is your first time here, we suggest you start with [Basic Concepts](Basic).
 
 * [Administration](Administration)
-* [AI Chat](AI Chat)
+* [AI Chat](AI-Chat)
 * [Assets](Assets)
 * [Authentication](Authentication)
 * [Basic Concepts](Basic)
