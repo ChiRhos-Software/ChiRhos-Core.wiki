@@ -29,5 +29,5 @@ You can also create up to 100 random items for testing using the AI chat. Just p
 
 ## Cost
 
-AI chat messages are charged at a flat rate of one ChiRhos Credit per chat message (excluding MCP tool approvals), plus any usage caused by using the MCP tools.
+AI chat messages are charged at a flat rate per chat message (excluding MCP tool approvals), plus any usage caused by using the MCP tools.
 
