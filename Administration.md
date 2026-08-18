@@ -1,4 +1,4 @@
-There are times when there is a need to manage the access or state of a silo. There are various administrative options available for this purpose.
+There are times when there is a need to manage the access or state of a silo. There are various administrative options available for this purpose. These calls can only be made when using a valid Silo Pass Key or when using Direct Authentication with a Silo Administrator.
 
 ## Read-only
 
