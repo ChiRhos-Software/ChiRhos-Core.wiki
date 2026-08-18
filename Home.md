@@ -56,6 +56,10 @@ You will need to start by creating a Silo Master Pass Key. Read more on this in 
 
 ChiRhos supports Open API. To start, you may want to look at the Open API documentation at: https://core-sandbox.chirhos.net/swagger
 
+## Explorer
+
+ChiRhos also provides an Explorer where you can view and update your schema, items, assets, gates, ACLs and many other features. You can access the Explorer at https://explorer.chirhos.net.
+
 ## More Information
 
 Read more about the different features of ChiRhos in the following pages. If this is your first time here, we suggest you start with [Basic Concepts](Basic).
