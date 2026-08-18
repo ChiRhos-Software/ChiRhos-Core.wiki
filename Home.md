@@ -62,6 +62,7 @@ Read more about the different features of ChiRhos in the following pages. If thi
 
 * [Administration](Administration)
 * [AI Chat](AI-Chat)
+* [AI MCP Tools](AI-MCP-Tools)
 * [Assets](Assets)
 * [Authentication](Authentication)
 * [Basic Concepts](Basic)
