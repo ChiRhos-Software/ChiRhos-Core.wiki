@@ -1,4 +1,4 @@
-For every call made to ChiRhos, a set of header are returned. These include various information on costs and traceability for auditing purposes. These headers include:
+For every call made to ChiRhos using the HTTP endpoints, a set of headers are returned. These include various information on costs and traceability for auditing purposes. These headers include:
 
 * ChiRhos-Cost
   * The cost of the call in ChiRhos credits
