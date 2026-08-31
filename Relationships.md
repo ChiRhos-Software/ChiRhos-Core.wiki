@@ -43,10 +43,6 @@ To delete a relationship, call:
 
 **DELETE** /api/v{version}/schema/relationship/{id}
 
-## Pre-validating relationships
-
-If you want to see how many items would be affected by a creating, updating or deleting a relationship, you can pass the parameter 'validateOnly=true' in the query string. You will get the same response returned, but no data will be changed. Note that this _still consumes the full quota of ChiRhos Credits_ as if the items were still being updated.
-
 ## Read-only mode
 
 While relationships are being created, updated or deleted the silo will be placed into 'read-only mode' by the system to protect the data integrity. Data can still be read, but no items or assets can be added, updated or deleted.
