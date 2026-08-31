@@ -107,3 +107,7 @@ An aggregate query returns more or one aggregates (sum, max, min, avg) on data t
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets, and groups them by given properties.
 
 **POST** /api/v{version}/query/{type}/items/count
+
+### Grouping by Ancestor
+
+There is a special case where you may want to group results by an Ancestor type. For example, you might have an Office that contains Departments, and these contain Meetings. You might want to group by the direct parent (Department) or an ancestor (Office). To query this, on the Aggregate Group set the property to the name of the type and set the PropertyAsAncestorType property to true.
