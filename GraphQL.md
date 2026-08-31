@@ -134,6 +134,10 @@ To get a single item by ID, pass in a single filter for 'id', e.g. if the 'passe
 
 Note that due to the way GraphQL handles results, an array will always be returned, however it will contain either no items or a single item according to the ID passed in.
 
+## Naming
+
+GraphQL conventions dictate that fields start with an underscore or a lowercase letter. Types should start with an underscore or an uppercase letter. These are therefore made GraphQL-safe by ChiRhos. Check to see if the JSON type or property name is updated in GraphQL by reading the GraphQL schema.
+
 ## Querying
 
 For a query other than by ID or an aggregate, multiple items can be returned. Querying follows the standard query language for GraphQL. You can either GET or POST to the endpoint, as follows:
