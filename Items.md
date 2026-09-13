@@ -36,6 +36,12 @@ To delete an item, call:
 
 **DELETE** /api/v{version}/item/{type}/{id}
 
+## Getting Types
+
+To get a list of types in a silo, call:
+
+**GET** /api/v{version}/schema/type/list
+
 ## Assets (Binary)
 
 An asset is always attached to an existing item. There is no such thing as a 'standalone' asset. More details of assets can be found on the [Assets](Assets) page.
