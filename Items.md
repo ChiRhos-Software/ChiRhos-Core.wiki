@@ -42,6 +42,12 @@ To get a list of types in a silo, call:
 
 **GET** /api/v{version}/schema/type/list
 
+## Type Schemas
+
+Schemas are primary used by the [Graph QL](GraphQL) endpoint. However, you can get a schema type by using:
+
+**GET** /api/v{version}/schema/type/json/{type}
+
 ## Assets (Binary)
 
 An asset is always attached to an existing item. There is no such thing as a 'standalone' asset. More details of assets can be found on the [Assets](Assets) page.
