@@ -26,3 +26,12 @@ In ChiRhos, a binary data (blob) stored is call an [Asset](Assets). All assets a
 
 All the retrieval methods for items and assets (such as getting and querying) take an optional point-in-time value on the request string called *pointInTime*. This is an ISO 8601 format date in UTC (e.g. *2025-10-22T09:43:08Z*). When passed in, all data returned (items or assets) will be returned _as they were_ at that point in time, including application of access rights _as they were_ at that point in time.
 
+## Demo Mode
+
+ChiRhos enforces strict point-in-time integrity. However there are times when you may wish to inject information at a point in time, such as ACLs, for demo purposes. *Note that this is irreversible, as the silo may not contain data that is not historically accurate.* You can enable demo mode for a silo by calling:
+
+**PUT** /api/v{version}/schema/silo/demo
+
+This will return a code. To confirm the change, send this back into the same endpoint.
+
+This will return 
