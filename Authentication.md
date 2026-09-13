@@ -35,6 +35,14 @@ To set the configuration, use:
 
 **PUT** /api/v{version}/schema/silo/authentication
 
+To remove a configuration, use:
+
+**DELETE** /api/v{version}/schema/silo/authentication
+
+To get the list of available direct authentication modes, any anonymous user can call:
+
+**GET** /api/v{version}/schema/silo/authentication/available
+
 There is one 'special' role that can be assigned to users when in Direct Authentication mode, that of 'Silo Admin'. This has the same effect as a Master Pass key when using standard M2M token mode. The actual role name used in the role claim is:
 
 **chirhos.silo.admin**
