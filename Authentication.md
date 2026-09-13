@@ -35,7 +35,7 @@ To set the configuration, use:
 
 **PUT** /api/v{version}/schema/silo/authentication
 
-To remove a configuration, use:
+To remove a configuration, use (passing *authority* in the query string):
 
 **DELETE** /api/v{version}/schema/silo/authentication
 
