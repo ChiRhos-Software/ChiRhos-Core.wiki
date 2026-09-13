@@ -33,5 +33,3 @@ ChiRhos enforces strict point-in-time integrity. However there are times when yo
 **PUT** /api/v{version}/schema/silo/demo
 
 This will return a code. To confirm the change, send this back into the same endpoint.
-
-This will return 
