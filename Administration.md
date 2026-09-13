@@ -32,7 +32,7 @@ Although the cache state is managed internally in ChiRhos, there may be cases wh
 
 A silo can have it's data entirely wiped. *This is an irreversible action.* To action this:
 
-**PUT** /api/v{version}/schema/silo
+**DELETE** /api/v{version}/schema/silo
 
 This will return a code which needs to be passed back into the same endpoint to confirm.
 
