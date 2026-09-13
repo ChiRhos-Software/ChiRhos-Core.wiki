@@ -4,11 +4,11 @@ There are times when there is a need to manage the access or state of a silo. Th
 
 A silo can be put into a read-only mode. Data can still be read, but nothing can be added or updated (items or assets). The call to use for this is:
 
-**GET** /api/v{version}/state/readonly
+**PUT** /api/v{version}/state/readonly
 
 The silo can then be made writable again as required by calling:
 
-**GET** /api/v{version}/state/writable
+**PUT** /api/v{version}/state/writable
 
 ### State retrieval
 
@@ -20,5 +20,5 @@ To get the current state of a silo, call:
 
 Although the cache state is managed internally in ChiRhos, there may be cases where you want to ensure the caching is flushed. An endpoint is provided for this purpose:
 
-**GET** /api/v{version}/state/clearcache
+**PUT** /api/v{version}/state/clearcache
 
