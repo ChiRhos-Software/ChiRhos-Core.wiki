@@ -19,6 +19,22 @@ To specify the ID property, call:
 
 **PUT** /api/v{version}/bulk/list/{type}/{idProperty}
 
+### Timeline override
+
+There is a special case where you may want to override the date/time of when the item was apparently created. This can be done using the bulk function by sending in a property selector for a date/time property which will be used as the apparent created time for that item:
+
+**PUT** /api/v{version}/bulk/list/{type}/{idProperty}/{timelineProperty}
+
+## File-based uploads
+
+There are also file-based upload versions where the JSON can be attached, rather than sent in the body. These are equivalent to the body-based versions:
+
+**PUT** /api/v{version}/bulk/file/{type}
+
+**PUT** /api/v{version}/bulk/file/{type}/{idProperty}
+
+**PUT** /api/v{version}/bulk/file/{type}/{idProperty}/{timelineProperty}
+
 ## Multi Bulk
 
 In the case that multiple types need to be loaded together, the 'multi bulk' feature allows this:
@@ -26,3 +42,19 @@ In the case that multiple types need to be loaded together, the 'multi bulk' fea
 **PUT** /api/v{version}/bulk/multi
 
 Note that because multiple types might have different ID properties, this call takes the ID property (if needed) in the body of the request. If left blank for a type, automatically-assigned IDs will be used.
+
+## Transaction management
+
+For bulk imports, if there are only a few records they will be immediately imported. If there are more than an internal threshold, then the records will be imported using a background transaction. When a bulk job is called, if it returns a Transaction ID in the response then the progress of that transaction can be retrieved by passing the transaction ID to:
+
+**GET** /api/v{version}/bulk/transaction/{transactionId}
+
+A list of all transactions and their statuses can be retrieved by calling:
+
+**GET** /api/v{version}/bulk/transaction
+
+If a transaction is stalled/failed, a silo administrator can try to reprocess it by calling:
+
+**PUT** /api/v{version}/bulk/transaction/reprocess
+
+
