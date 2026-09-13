@@ -43,6 +43,8 @@ To get the list of available direct authentication modes, any anonymous user can
 
 **GET** /api/v{version}/schema/silo/authentication/available
 
+For the above call, note that the **tenant** header needs to be set, as this can't be inferred when the user is anonymous (no client/secret or direct authentication bearer used).
+
 There is one 'special' role that can be assigned to users when in Direct Authentication mode, that of 'Silo Admin'. This has the same effect as a Master Pass key when using standard M2M token mode. The actual role name used in the role claim is:
 
 **chirhos.silo.admin**
