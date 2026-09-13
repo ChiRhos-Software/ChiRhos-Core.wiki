@@ -30,6 +30,14 @@ It should be noted that the use of Pass Keys on a Silo with a shared tenant is n
 
 When using a dedicated tenant, the primary security is using the client id/secret pairing and the Pass Keys for silos can be used as a double-layer of security when using the secondary client id/secret. Note that it is _not_ recommended to distribute the Silo Administrator client id/secret and rather to distribute the secondary client id/secret where possible, as this will ensure the Master Pass Keys are necessary to manipulate silo Pass Keys.
 
+## Reminders
+
+If an administrator forgets their Pass Keys, they can call:
+
+**PUT** /api/v{version}/schema/silo/passkey/reminder
+
+If the provided email address matches one in ChiRhos, then any Pass Keys created by that email address will be emailed to it.
+
 ## Permissions and ACLs
 
 It might be that ACLs need to be used for user access. An ACL can assign permissions to users or roles. You can use whatever permissions you want on an ACL, but there are five special permissions that are 'recognised' from within ChiRhos:
