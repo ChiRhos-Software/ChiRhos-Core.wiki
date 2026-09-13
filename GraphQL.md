@@ -13,7 +13,7 @@ More information on the schema format and capabilities can be found [in the JSON
 
 The schema is set by calling the following endpoint:
 
-**POST** /schema/type/json/[Type]
+**PUT** /api/v1/schema/type/json/[Type]
 
 For example, _/schema/type/json/titanic_
 
