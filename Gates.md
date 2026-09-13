@@ -44,7 +44,7 @@ The gate ID can be retrieved by using the calls in the 'Retrieving Gates' sectio
 
 A gate can be deleted by calling:
 
-**DELETE** /api/v{version}/security/gate/item/{gateId}
+**DELETE** /api/v{version}/security/gate/{gateId}
 
 The gate ID can be retrieved by using the calls in the 'Retrieving Gates' section above.
 
