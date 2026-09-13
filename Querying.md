@@ -96,6 +96,12 @@ A count query returns a count of items that match the filter sets.
 
 **POST** /api/v{version}/query/{type}/items/count
 
+### Count Query (Grouped)
+
+A count query returns a count of items that match the filter sets, grouped by given properties.
+
+**POST** /api/v{version}/query/{type}/items/count/grouped
+
 ### Aggregate Query
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets.
@@ -111,3 +117,12 @@ An aggregate query returns more or one aggregates (sum, max, min, avg) on data t
 ### Grouping by Ancestor
 
 There is a special case where you may want to group results by an Ancestor type. For example, you might have an Office that contains Departments, and these contain Meetings. You might want to group by the direct parent (Department) or an ancestor (Office). To query this, on the Aggregate Group set the property to the name of the type and set the PropertyAsAncestorType property to true.
+
+## Historical
+
+There are times when you want to get a series of results over time. All of the query types (count, grouped count, aggregate, grouped aggregate) have a 'historical' equivalent. Append '/historical' to the URL and pass through the required interval:
+* From: the date to start the historical reporting
+* To: the date to end the reporting
+* Interval: one of day, week, month, year
+* multiplier: the multiplier for the interval (e.g. **5** days, **2** weeks)
+
