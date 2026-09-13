@@ -100,13 +100,13 @@ A count query returns a count of items that match the filter sets.
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets.
 
-**POST** /api/v{version}/query/{type}/items/count
+**POST** /api/v{version}/query/{type}/items/aggregate
 
 ### Aggregate Query (Grouped)
 
 An aggregate query returns more or one aggregates (sum, max, min, avg) on data that matches the filter sets, and groups them by given properties.
 
-**POST** /api/v{version}/query/{type}/items/count
+**POST** /api/v{version}/query/{type}/items/aggregate/grouped
 
 ### Grouping by Ancestor
 
