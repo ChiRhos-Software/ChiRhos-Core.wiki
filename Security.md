@@ -22,7 +22,7 @@ They can be revoked with:
 
 To retrieve the list of Pass Keys on a silo, call:
 
-**GET** /api/v{version}/schema/silo
+**GET** /api/v{version}/schema/silo/passkey
 
 If the pass keys are listed for a silo by the Silo Administrator credentials on a dedicated tenant or with a Master Pass Key, all Pass Keys are returned for that silo. If this call is made with a standard Pass Key then only the current Pass Key is validated and returned.
 
