@@ -68,6 +68,16 @@ For the calls that read and manipulate items, you can pass in the option query s
 
 Although the same user ID and role IDs can be passed in to different silos, the ACLs declared are _per silo_. That means that the access rights in one silo have no bearing on any data in another silo.
 
+### Type ACLs
+
+You may want to set an ACL on a whole type. This will grant users/roles the given permissions to ALL items of that particular type. To set this, call:
+
+**PUT** /api/v{version}/security/acl/{type}
+
+Existing type ACLs can be retrieved with:
+
+**GET** /api/v{version}/security/acl/{type}
+
 ## Inherited Permissions
 
 When setting an ACL, you can set a boolean flag 'useAclForChildren' to specify that this item should pass it's permissions to all of it's children (via relationships). Note that these permissions are additive. In other words, if an item allows read and create for a user and a child allows read and update, then the effective permissions will be read, create and update.
